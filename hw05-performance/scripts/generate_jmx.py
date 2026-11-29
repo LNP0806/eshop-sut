@@ -134,7 +134,7 @@ def build_jmx(
     login_children = (
         assertion_xml("Assert HTTP 200", "Assertion.response_code", 8, "200")
         + "\n"
-        + assertion_xml("Assert JWT Token", "Assertion.response_data", 2, '"token"')
+        + assertion_xml("Assert JWT Token", "Assertion.response_data", 16, '"token"')
         + """
           <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract JWT Token" enabled="true">
             <stringProp name="JSONPostProcessor.referenceNames">authToken</stringProp>
@@ -146,24 +146,24 @@ def build_jmx(
     )
 
     search_children = assertion_xml("Assert HTTP 200", "Assertion.response_code", 8, "200") + "\n" + assertion_xml(
-        "Assert JSON Array", "Assertion.response_data", 2, "["
+        "Assert JSON Array", "Assertion.response_data", 16, "["
     )
     detail_children = assertion_xml("Assert HTTP 200", "Assertion.response_code", 8, "200") + "\n" + assertion_xml(
-        "Assert Product ID", "Assertion.response_data", 2, '"id"'
+        "Assert Product ID", "Assertion.response_data", 16, '"id"'
     )
     cart_children = (
         auth_header_xml()
         + "\n"
         + assertion_xml("Assert HTTP 200", "Assertion.response_code", 8, "200")
         + "\n"
-        + assertion_xml("Assert Added to Cart", "Assertion.response_data", 2, "Added to cart")
+        + assertion_xml("Assert Added to Cart", "Assertion.response_data", 16, "Added to cart")
     )
     checkout_children = (
         auth_header_xml()
         + "\n"
         + assertion_xml("Assert HTTP 200", "Assertion.response_code", 8, "200")
         + "\n"
-        + assertion_xml("Assert Order ID", "Assertion.response_data", 2, "orderId")
+        + assertion_xml("Assert Order ID", "Assertion.response_data", 16, "orderId")
     )
 
     s1 = http_sampler(
