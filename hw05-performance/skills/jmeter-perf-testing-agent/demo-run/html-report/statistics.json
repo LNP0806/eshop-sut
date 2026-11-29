@@ -1,0 +1,50 @@
+{
+  "01_GET_Categories" : {
+    "transaction" : "01_GET_Categories",
+    "sampleCount" : 211,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 1.2606635071090047,
+    "medianResTime" : 1.0,
+    "minResTime" : 0.0,
+    "maxResTime" : 21.0,
+    "pct1ResTime" : 2.0,
+    "pct2ResTime" : 2.0,
+    "pct3ResTime" : 2.8799999999999955,
+    "throughput" : 11.064499213424227,
+    "receivedKBytesPerSec" : 3.868252654693235,
+    "sentKBytesPerSec" : 1.7828538771630833
+  },
+  "02_POST_ApplyCoupon" : {
+    "transaction" : "02_POST_ApplyCoupon",
+    "sampleCount" : 204,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 1.3333333333333328,
+    "medianResTime" : 1.0,
+    "minResTime" : 0.0,
+    "maxResTime" : 4.0,
+    "pct1ResTime" : 2.0,
+    "pct2ResTime" : 2.0,
+    "pct3ResTime" : 2.9499999999999886,
+    "throughput" : 10.928376278995017,
+    "receivedKBytesPerSec" : 4.226208014142604,
+    "sentKBytesPerSec" : 2.422599038410028
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 415,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 1.2963855421686739,
+    "medianResTime" : 1.0,
+    "minResTime" : 0.0,
+    "maxResTime" : 21.0,
+    "pct1ResTime" : 2.0,
+    "pct2ResTime" : 2.0,
+    "pct3ResTime" : 2.839999999999975,
+    "throughput" : 21.676677983807785,
+    "receivedKBytesPerSec" : 7.973789664403238,
+    "sentKBytesPerSec" : 4.1379827468007315
+  }
+}
