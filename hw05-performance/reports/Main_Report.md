@@ -5,8 +5,8 @@
 - **Hệ thống kiểm thử (SUT):** EShop (`eshop-sut/backend`, Node.js + Express `5.2.1` + SQLite3 `6.0.1`)
 - **Công cụ kiểm thử:** Apache JMeter `5.6.3` (Java `1.8.0_401`)
 - **Public GitHub Repository:** `https://github.com/LNP0806/eshop-sut/tree/main/hw05-performance`
-- **Video Demo Task 1 (YouTube Unlisted, ≥ 6 phút):** `<CHÈN_LINK_YOUTUBE_DEMO_TASK1>`
-- **Video Demo Agent Skill (YouTube Unlisted):** `<CHÈN_LINK_YOUTUBE_DEMO_SKILL>`
+- **Video Demo Task 1 (YouTube Unlisted, ≥ 6 phút):** `https://youtu.be/BIorXHe_Kbk`
+- **Video Demo Agent Skill (YouTube Unlisted):** `https://youtu.be/ElyClba-eHw`
 
 ---
 

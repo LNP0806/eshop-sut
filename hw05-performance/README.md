@@ -2,8 +2,8 @@
 
 - **Sinh viên:** Lâm Nhật Phong (`23120321` — Lớp `23_3`)
 - **Public GitHub Repository:** `https://github.com/LNP0806/eshop-sut/tree/main/hw05-performance`
-- **Video Demo Task 1 (YouTube Unlisted, ≥ 6 phút):** `<CHÈN_LINK_YOUTUBE_DEMO_TASK1>`
-- **Video Demo Agent Skill (YouTube Unlisted):** `<CHÈN_LINK_YOUTUBE_DEMO_SKILL>`
+- **Video Demo Task 1 (YouTube Unlisted, ≥ 6 phút):** `https://youtu.be/BIorXHe_Kbk`
+- **Video Demo Agent Skill (YouTube Unlisted):** `https://youtu.be/ElyClba-eHw`
 
 ---
 
@@ -37,5 +37,5 @@
   - **Memory Ceiling / Leak:** RAM tiến trình `node.exe` tăng tuyến tính từ `51.66 MB` lên `88.72 MB` (+`37.06 MB` trong 11 phút, ~`3.37 MB/phút`) do rò rỉ `userCarts` không giải phóng sau checkout.
 - **Số lượng Bug / Performance Issues phát hiện:** **4** issues (`reports/Bug_Report.md`).
 - **Liên kết Demo Video:**
-  - Task 1 Demo (≥ 6 phút): `<CHÈN_LINK_YOUTUBE_DEMO_TASK1>`
-  - Agent Skill Demo: `<CHÈN_LINK_YOUTUBE_DEMO_SKILL>`
+  - Task 1 Demo (≥ 6 phút): `https://youtu.be/BIorXHe_Kbk`
+  - Agent Skill Demo: `https://youtu.be/ElyClba-eHw`
