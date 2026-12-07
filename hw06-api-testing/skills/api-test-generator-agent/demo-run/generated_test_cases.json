@@ -1,0 +1,829 @@
+{
+  "endpoint": "POST /api/products",
+  "total_generated": 44,
+  "test_cases": [
+    {
+      "id": "GEN-TC01",
+      "category": "Domain Partition",
+      "technique": "EP - Happy Path",
+      "title": "Valid POST /api/products baseline payload",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC02",
+      "category": "Domain Partition",
+      "technique": "BVA - name minLength",
+      "title": "Accept name at min length (1)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "A",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC03",
+      "category": "Domain Partition",
+      "technique": "EP - name empty",
+      "title": "Reject empty name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC04",
+      "category": "Domain Partition",
+      "technique": "EP - name whitespace",
+      "title": "Reject whitespace-only name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "    ",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC05",
+      "category": "Domain Partition",
+      "technique": "BVA - name maxLength",
+      "title": "Accept name at max length (255)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC06",
+      "category": "Domain Partition",
+      "technique": "BVA - name overflow",
+      "title": "Reject name exceeding maxLength (256)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC07",
+      "category": "Domain Partition",
+      "technique": "EP - name UTF-8",
+      "title": "Accept Vietnamese UTF-8 characters in name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sản phẩm Tiếng Việt 2026",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC08",
+      "category": "Domain Partition",
+      "technique": "Type - name non-string",
+      "title": "Reject non-string value for name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": 98765,
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC09",
+      "category": "Domain Partition",
+      "technique": "Missing required name",
+      "title": "Reject payload missing required field 'name'",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC10",
+      "category": "Domain Partition",
+      "technique": "BVA - price lower valid",
+      "title": "Accept lower valid boundary price=1",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 1,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC11",
+      "category": "Domain Partition",
+      "technique": "BVA - price zero",
+      "title": "Reject invalid boundary price=0",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 0,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC12",
+      "category": "Domain Partition",
+      "technique": "BVA - price negative",
+      "title": "Reject negative price=-1",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": -1,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC13",
+      "category": "Domain Partition",
+      "technique": "EP - price large negative",
+      "title": "Reject large negative price=-100000",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": -100000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC14",
+      "category": "Domain Partition",
+      "technique": "Type - price string",
+      "title": "Reject non-numeric string for price",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": "abc",
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC15",
+      "category": "Domain Partition",
+      "technique": "Type - price null",
+      "title": "Reject null value for price",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": null,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC16",
+      "category": "Domain Partition",
+      "technique": "Missing required price",
+      "title": "Reject payload missing required field 'price'",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC17",
+      "category": "Domain Partition",
+      "technique": "EP - description UTF-8",
+      "title": "Accept Vietnamese UTF-8 characters in description",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Sản phẩm Tiếng Việt 2026",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC18",
+      "category": "Domain Partition",
+      "technique": "Type - description non-string",
+      "title": "Reject non-string value for description",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": 98765,
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC19",
+      "category": "Domain Partition",
+      "technique": "EP - imageUrl UTF-8",
+      "title": "Accept Vietnamese UTF-8 characters in imageUrl",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "Sản phẩm Tiếng Việt 2026",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC20",
+      "category": "Domain Partition",
+      "technique": "Type - imageUrl non-string",
+      "title": "Reject non-string value for imageUrl",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": 98765,
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC21",
+      "category": "Domain Partition",
+      "technique": "BVA - category_id lower valid",
+      "title": "Accept lower valid boundary category_id=2",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 2
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC22",
+      "category": "Domain Partition",
+      "technique": "BVA - category_id zero",
+      "title": "Reject invalid boundary category_id=0",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 0
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC23",
+      "category": "Domain Partition",
+      "technique": "BVA - category_id negative",
+      "title": "Reject negative category_id=-1",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": -1
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC24",
+      "category": "Domain Partition",
+      "technique": "EP - category_id large negative",
+      "title": "Reject large negative category_id=-100000",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": -100000
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC25",
+      "category": "Domain Partition",
+      "technique": "Type - category_id string",
+      "title": "Reject non-numeric string for category_id",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": "abc"
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC26",
+      "category": "Domain Partition",
+      "technique": "Type - category_id null",
+      "title": "Reject null value for category_id",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": null
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC27",
+      "category": "Domain Partition",
+      "technique": "FK - non-existent category_id",
+      "title": "Reject non-existent category_id=9999",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 9999
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC28",
+      "category": "Domain Partition",
+      "technique": "Missing required category_id",
+      "title": "Reject payload missing required field 'category_id'",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png"
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC29",
+      "category": "Domain Partition",
+      "technique": "Empty JSON {}",
+      "title": "Reject empty JSON body {}",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {},
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC30",
+      "category": "State Transition",
+      "technique": "Persistence - Create/Update Readback",
+      "title": "Verify mutation persists in database on subsequent GET",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC31",
+      "category": "State Transition",
+      "technique": "Sequential Mutation",
+      "title": "Second sequential request executes cleanly without corrupting prior records",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC32",
+      "category": "Security",
+      "technique": "SEC-02 Missing JWT",
+      "title": "Reject request with no Authorization header (401)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "none",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 401,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC33",
+      "category": "Security",
+      "technique": "SEC-02 Invalid JWT",
+      "title": "Reject request with invalid JWT signature (403)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "invalid_jwt",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 403,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC34",
+      "category": "Security",
+      "technique": "SEC-02 Malformed Auth Header",
+      "title": "Reject Authorization header without Bearer prefix (401)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "malformed_auth",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 401,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC35",
+      "category": "Security",
+      "technique": "SEC-02 Forged alg:none JWT",
+      "title": "Reject unsigned JWT using alg:none (403)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "alg_none_jwt",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 403,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC36",
+      "category": "Security",
+      "technique": "SEC-03 Role Escalation (Normal User)",
+      "title": "Reject normal user JWT on Admin-only endpoint (403)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "user",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 403,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC37",
+      "category": "Security",
+      "technique": "SEC-06 Mass Assignment",
+      "title": "Reject or ignore unauthorized role/id fields in body",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3,
+        "role": "admin",
+        "id": 99999
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC38",
+      "category": "Security",
+      "technique": "SEC-05 SQLi in name",
+      "title": "Parameterized query neutralizes SQLi in name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Test'; DROP TABLE products; --",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC39",
+      "category": "Security",
+      "technique": "SEC-04 XSS script in name",
+      "title": "Reject or sanitize <script> XSS in name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "<script>alert('XSS')</script>",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC40",
+      "category": "Security",
+      "technique": "SEC-04 XSS img in name",
+      "title": "Reject or sanitize <img onerror> XSS in name",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "<img src=x onerror=alert(1)>",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC41",
+      "category": "Security",
+      "technique": "SEC-04 javascript: URI",
+      "title": "Reject javascript: URI in imageUrl",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "javascript:alert(1)",
+        "category_id": 3
+      },
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC42",
+      "category": "Schema Validation",
+      "technique": "JSON Schema - Success",
+      "title": "Verify 200 response Content-Type JSON and strict schema",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 200,
+      "expected_schema": "product_created",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC43",
+      "category": "Schema Validation",
+      "technique": "JSON Schema - Auth Error",
+      "title": "Verify 401 error response matches {error: string} schema",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "none",
+      "request_body": {
+        "name": "Sony WH-1000XM5",
+        "price": 7500000,
+        "description": "Chống ồn chủ động",
+        "imageUrl": "https://placehold.co/300x300/png",
+        "category_id": 3
+      },
+      "expected_status": 401,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "GEN-TC44",
+      "category": "Schema Validation",
+      "technique": "Malformed JSON Body",
+      "title": "Malformed JSON returns 400 JSON error (no HTML stack trace)",
+      "method": "POST",
+      "path": "/api/products",
+      "auth_mode": "admin",
+      "request_body": "{\"broken\": ",
+      "expected_status": 400,
+      "expected_schema": "error",
+      "audit_status": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}
