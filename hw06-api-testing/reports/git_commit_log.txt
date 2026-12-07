@@ -1,0 +1,954 @@
+﻿commit a2f8956a9b1fb24b82c9d6e8a9e88ed91e521f21
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:51:06 2026 +0700
+
+    docs(hw06): add Main_Report, AI_Audit_Report, AI_Critique (MD+PDF), Excel workbook, and README
+
+ hw06-api-testing/README.md                         |  65 ++++++
+ hw06-api-testing/reports/AI_Audit_Report.md        |  27 +++
+ hw06-api-testing/reports/AI_Audit_Report.pdf       | Bin 0 -> 211729 bytes
+ hw06-api-testing/reports/AI_Critique.md            |   3 +
+ hw06-api-testing/reports/AI_Critique.pdf           | Bin 0 -> 97592 bytes
+ hw06-api-testing/reports/CICD_Report.pdf           | Bin 0 -> 361821 bytes
+ hw06-api-testing/reports/Main_Report.md            | 153 ++++++++++++++
+ hw06-api-testing/reports/Main_Report.pdf           | Bin 0 -> 778681 bytes
+ hw06-api-testing/scripts/build_excel.py            | 231 +++++++++++++++++++++
+ hw06-api-testing/scripts/export_pdfs.py            |  43 ++++
+ .../test-cases/23120321_HW06_TestCases.xlsx        | Bin 0 -> 35996 bytes
+ 11 files changed, 522 insertions(+)
+
+commit b3a698f6d9bab161324f9e327edd39dcf44a6b24
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:48:58 2026 +0700
+
+    feat(hw06): implement reusable api-test-generator-agent skill, pseudocode, architecture guide, and demo run
+
+ .../skills/api-test-generator-agent/SKILL.md       |   47 +
+ .../demo-run/audit_checklist.md                    |   58 +
+ .../generated_collection.postman_collection.json   | 1535 ++++++++++++++++++++
+ .../demo-run/generated_test_cases.json             |  829 +++++++++++
+ .../design/architecture_spec.md                    |   46 +
+ .../api-test-generator-agent/design/pseudocode.py  |  196 +++
+ .../scripts/generate_api_tests.py                  |  390 +++++
+ 7 files changed, 3101 insertions(+)
+
+commit 62808af8f0cf394c82e5ef79a1c095dc64459d75
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:48:58 2026 +0700
+
+    docs(hw06): restore green CI baseline and add CICD_Report.md with GitHub Actions screenshots
+
+ hw06-api-testing/evidence/cicd_actions_list.png    | Bin 0 -> 68492 bytes
+ hw06-api-testing/evidence/cicd_fail_run.png        | Bin 0 -> 93271 bytes
+ hw06-api-testing/evidence/cicd_pass_run.png        | Bin 0 -> 85663 bytes
+ .../23120321_EShop_HW06_CI.postman_collection.json |  32 -------------
+ hw06-api-testing/reports/CICD_Report.md            |  53 +++++++++++++++++++++
+ 5 files changed, 53 insertions(+), 32 deletions(-)
+
+commit fb1f3c6d5c64bf2b80f4eb2ecee2baf44f25f702
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:46:51 2026 +0700
+
+    test(hw06): enable strict SEC-06 role-escalation gate (CI sample commit with 1 failing test)
+
+ .../23120321_EShop_HW06_CI.postman_collection.json | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+commit cc130c6200484286d932cf5a40bd21a2214a7c89
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:44:12 2026 +0700
+
+    ci(hw06): add GitHub Actions workflow for Newman API test suite (all passing baseline)
+
+ .github/workflows/hw06-api-tests.yml | 81 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+
+commit 0c65a19509c2f97ca43701d334991e6454742201
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:43:58 2026 +0700
+
+    docs(hw06): add Bug_Report.md (12 verified bugs) and GitHub Issues publisher script
+
+ hw06-api-testing/reports/Bug_Report.md             | 112 +++++++++++
+ .../scripts/publish_hw06_github_issues.py          | 217 +++++++++++++++++++++
+ 2 files changed, 329 insertions(+)
+
+commit 6367fcb8efadddbb30aeb07c53335ffadcdaea22
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:42:14 2026 +0700
+
+    feat(hw06): add Postman collections, environments, DDT CSVs, and Newman local execution results
+
+ hw06-api-testing/evidence/newman_ddt_api1.png      |    Bin 0 -> 82046 bytes
+ hw06-api-testing/evidence/newman_local_run.png     |    Bin 0 -> 89897 bytes
+ .../evidence/prerequest_x_student_id_console.png   |    Bin 0 -> 98461 bytes
+ .../23120321_EShop_CI.postman_environment.json     |     18 +
+ .../23120321_EShop_HW06.postman_collection.json    |  11073 +
+ .../23120321_EShop_HW06_CI.postman_collection.json |   6937 +
+ ...23120321_EShop_HW06_DDT.postman_collection.json |    294 +
+ .../23120321_EShop_Local.postman_environment.json  |     18 +
+ .../postman/data/api1_users_me_ddt.csv             |      6 +
+ .../postman/data/api2_orders_cancel_ddt.csv        |      7 +
+ .../postman/data/api3_products_create_ddt.csv      |      6 +
+ .../mock/mock_examples_and_monitor_config.md       |     26 +
+ hw06-api-testing/results/execution_metrics.json    |   1748 +
+ hw06-api-testing/results/newman_ci_console.log     |    Bin 0 -> 83830 bytes
+ hw06-api-testing/results/newman_ci_report.html     |  22395 +
+ hw06-api-testing/results/newman_ci_summary.json    |  63900 +++
+ hw06-api-testing/results/newman_console.log        |   2150 +
+ hw06-api-testing/results/newman_ddt_api1.html      |   3822 +
+ hw06-api-testing/results/newman_ddt_api1.log       |    Bin 0 -> 11400 bytes
+ hw06-api-testing/results/newman_ddt_api2.html      |   4233 +
+ hw06-api-testing/results/newman_ddt_api2.log       |    Bin 0 -> 10102 bytes
+ hw06-api-testing/results/newman_ddt_api3.html      |   3822 +
+ hw06-api-testing/results/newman_ddt_api3.log       |    Bin 0 -> 11672 bytes
+ hw06-api-testing/results/newman_report.html        |  40473 ++
+ hw06-api-testing/results/newman_summary.json       | 536841 ++++++++++++++++++
+ .../scripts/build_postman_collection.py            |    783 +
+ .../scripts/capture_console_evidence.py            |    161 +
+ 27 files changed, 698713 insertions(+)
+
+commit 936b5931bdc38b277dbc5e8bad877096e80c3219
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:35:11 2026 +0700
+
+    feat(hw06): audit 36 AI cases and add 6 human extensions for API 3 (POST /api/products)
+
+ .../test-cases/api3_products_create_audited.json   | 778 +++++++++++++++++++++
+ 1 file changed, 778 insertions(+)
+
+commit bc99e3f8e6270953edae99788bae44dc9a2040cd
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:35:02 2026 +0700
+
+    feat(hw06): generate 36 raw AI test cases for API 3 (POST /api/products)
+
+ .../test-cases/api3_products_create_generated.json | 480 +++++++++++++++++++++
+ 1 file changed, 480 insertions(+)
+
+commit 999339b655565e488fd21055209f7c8f342bfb5a
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:33:30 2026 +0700
+
+    feat(hw06): audit 36 AI cases and add 6 human extensions for API 2 (PUT /api/orders/:id/cancel)
+
+ .../test-cases/api2_orders_cancel_audited.json     | 851 +++++++++++++++++++++
+ 1 file changed, 851 insertions(+)
+
+commit c00d828e96ec8029881916f0ed355ac489b77fd2
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:32:30 2026 +0700
+
+    feat(hw06): generate 36 raw AI test cases for API 2 (PUT /api/orders/:id/cancel)
+
+ .../test-cases/api2_orders_cancel_generated.json   | 536 +++++++++++++++++++++
+ 1 file changed, 536 insertions(+)
+
+commit 528e6f7772830e984dd9df2220ddbbf81c6c08cf
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:31:00 2026 +0700
+
+    feat(hw06): audit 36 AI cases and add 6 human extensions for API 1 (PUT /api/users/me)
+
+ .../test-cases/api1_users_me_audited.json          | 780 +++++++++++++++++++++
+ 1 file changed, 780 insertions(+)
+
+commit 5982f4a1337abde5cfea9c32eeeb1571334e9cdb
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:28:35 2026 +0700
+
+    feat(hw06): generate 36 raw AI test cases for API 1 (PUT /api/users/me)
+
+ .../test-cases/api1_users_me_generated.json        | 480 +++++++++++++++++++++
+ 1 file changed, 480 insertions(+)
+
+commit 1eb9e39083627088c8676c7bd2821615fa7642e0
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:27:07 2026 +0700
+
+    chore(hw06): scaffold workspace, install newman/htmlextra, and add audited OpenAPI 3.0 spec
+
+ hw06-api-testing/.gitignore                      |    4 +
+ hw06-api-testing/openapi/OpenAPI_Audit_Report.md |   30 +
+ hw06-api-testing/openapi/eshop_openapi.yaml      |  612 ++++++
+ hw06-api-testing/package-lock.json               | 2392 ++++++++++++++++++++++
+ hw06-api-testing/package.json                    |   17 +
+ 5 files changed, 3055 insertions(+)
+
+commit 950959b1e00733e2dd35336c57976c09f5dd4ced
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 2 01:47:52 2026 +0700
+
+    docs(hw05): update final git_commit_log.txt
+
+ hw05-performance/reports/git_commit_log.txt | Bin 92998 -> 97678 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 205e54de1b3ab7f156a6473785aab90fc8be45dc
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 2 01:47:51 2026 +0700
+
+    docs(hw05): attach YouTube demo links, hardware/resource screenshots, and GitHub issues #52-#55
+
+ hw05-performance/README.md                         |   8 +-
+ hw05-performance/evidence/dxdiag_hardware.png      | Bin 0 -> 45285 bytes
+ .../evidence/github_issues/github_issues_list.png  | Bin 0 -> 98698 bytes
+ .../evidence/github_issues/issue_52.png            | Bin 0 -> 121822 bytes
+ .../evidence/github_issues/issue_53.png            | Bin 0 -> 118365 bytes
+ .../evidence/github_issues/issue_54.png            | Bin 0 -> 128728 bytes
+ .../evidence/github_issues/issue_55.png            | Bin 0 -> 104029 bytes
+ hw05-performance/evidence/resource_endurance.png   | Bin 0 -> 273923 bytes
+ hw05-performance/evidence/resource_load.png        | Bin 0 -> 267209 bytes
+ hw05-performance/evidence/resource_spike.png       | Bin 0 -> 267696 bytes
+ hw05-performance/evidence/resource_stress.png      | Bin 0 -> 273789 bytes
+ hw05-performance/jmeter.log                        |  85 +++
+ hw05-performance/reports/AI_Audit_Report.pdf       | Bin 237097 -> 237048 bytes
+ hw05-performance/reports/AI_Critique.pdf           | Bin 84620 -> 84605 bytes
+ hw05-performance/reports/Main_Report.md            |   4 +-
+ hw05-performance/reports/Main_Report.pdf           | Bin 381287 -> 380977 bytes
+ .../scripts/publish_hw05_github_issues.py          | 126 ++++
+ .../demo-run/skill_demo_load.jtl                   | 832 +++++++++++----------
+ .../test-plans/23120321_Load_20261130.jmx          | 313 ++++----
+ .../test-plans/23120321_Spike_20261130.jmx         | 304 ++++----
+ .../test-plans/23120321_Stress_20261130.jmx        | 300 ++++----
+ 21 files changed, 1079 insertions(+), 893 deletions(-)
+
+commit 5966eb5e02d075ddf4efdc05cf63fbf9d469e59a
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 05:04:50 2026 +0700
+
+    docs(hw05): export git_commit_log.txt
+
+ hw05-performance/reports/git_commit_log.txt | Bin 0 -> 92998 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 9795851d3ebcce11b5ed69c098e90633c157b734
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 05:04:50 2026 +0700
+
+    docs(hw05): add Main_Report, AI_Audit_Report, AI_Critique (MD+PDF), Bug_Report, and README
+
+ hw05-performance/README.md                   |  41 ++++++++
+ hw05-performance/reports/AI_Audit_Report.md  |  69 ++++++++++++++
+ hw05-performance/reports/AI_Audit_Report.pdf | Bin 0 -> 237097 bytes
+ hw05-performance/reports/AI_Critique.md      |   3 +
+ hw05-performance/reports/AI_Critique.pdf     | Bin 0 -> 84620 bytes
+ hw05-performance/reports/Bug_Report.md       |  44 +++++++++
+ hw05-performance/reports/Main_Report.md      | 137 +++++++++++++++++++++++++++
+ hw05-performance/reports/Main_Report.pdf     | Bin 0 -> 381287 bytes
+ hw05-performance/scripts/export_pdfs.py      |  42 ++++++++
+ 9 files changed, 336 insertions(+)
+
+commit 858303c4645a61057320cb4d217ad71ffc124936
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 05:03:19 2026 +0700
+
+    feat(hw05): add reusable jmeter-perf-testing-agent skill and end-to-end demo run
+
+ .../skills/jmeter-perf-testing-agent/SKILL.md      |    49 +
+ .../demo-run/html-report/content/css/dashboard.css |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../demo-run/html-report/content/css/legends.css   |    61 +
+ .../html-report/content/css/theme.blue.css         |   233 +
+ .../demo-run/html-report/content/js/curvedLines.js |   483 +
+ .../demo-run/html-report/content/js/customGraph.js |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../demo-run/html-report/content/js/dashboard.js   |   235 +
+ .../demo-run/html-report/content/js/graph.js       |  1416 +++
+ .../demo-run/html-report/content/js/hashtable.js   |   402 +
+ .../html-report/content/js/jquery-ui.min.js        |    13 +
+ .../html-report/content/js/jquery.cookie.js        |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   176 +
+ .../html-report/content/pages/OverTime.html        |   512 +
+ .../html-report/content/pages/ResponseTimes.html   |   373 +
+ .../html-report/content/pages/Throughput.html      |   463 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../demo-run/html-report/index.html                |   203 +
+ .../demo-run/html-report/sbadmin2-1.0.7/README.md  |    27 +
+ .../demo-run/html-report/sbadmin2-1.0.7/bower.json |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++++++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +++
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 ++
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +++
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++++++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 ++
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +++
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++++++++++++++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../demo-run/html-report/statistics.json           |    50 +
+ .../demo-run/plans/23120321_Load_20261130.jmx      |   132 +
+ .../demo-run/plans/23120321_Spike_20261130.jmx     |   132 +
+ .../demo-run/plans/23120321_Stress_20261130.jmx    |   132 +
+ .../demo-run/skill_demo_load.jtl                   |   416 +
+ .../scripts/analyze_jtl.py                         |    95 +
+ .../scripts/generate_jmx_from_spec.py              |   181 +
+ .../templates/ai_audit_row_template.md             |     3 +
+ 135 files changed, 40018 insertions(+)
+
+commit ad7046cf5dd98e04f2ef6bc08cc4a104345ba4a3
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 05:03:08 2026 +0700
+
+    test(hw05): add raw JTL logs, HTML reports for Load/Stress/Spike/Endurance, and JTL analyzer
+
+ .../endurance/23120321_Endurance_20261130.jtl      | 16072 +++++++
+ .../html-report/content/css/dashboard.css          |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../endurance/html-report/content/css/legends.css  |    61 +
+ .../html-report/content/css/theme.blue.css         |   233 +
+ .../html-report/content/js/curvedLines.js          |   483 +
+ .../html-report/content/js/customGraph.js          |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../endurance/html-report/content/js/dashboard.js  |   235 +
+ .../endurance/html-report/content/js/graph.js      |  1416 +
+ .../endurance/html-report/content/js/hashtable.js  |   402 +
+ .../html-report/content/js/jquery-ui.min.js        |    13 +
+ .../html-report/content/js/jquery.cookie.js        |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   176 +
+ .../html-report/content/pages/OverTime.html        |   512 +
+ .../html-report/content/pages/ResponseTimes.html   |   373 +
+ .../html-report/content/pages/Throughput.html      |   463 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../results/endurance/html-report/index.html       |   203 +
+ .../endurance/html-report/sbadmin2-1.0.7/README.md |    27 +
+ .../html-report/sbadmin2-1.0.7/bower.json          |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 +
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 +
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../results/endurance/html-report/statistics.json  |    98 +
+ .../results/load/23120321_Load_20261130.jtl        |  1865 +
+ .../load/html-report/content/css/dashboard.css     |    48 +
+ .../load/html-report/content/css/jquery-ui.min.css |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../load/html-report/content/css/legends.css       |    61 +
+ .../load/html-report/content/css/theme.blue.css    |   233 +
+ .../load/html-report/content/js/curvedLines.js     |   483 +
+ .../load/html-report/content/js/customGraph.js     |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../load/html-report/content/js/dashboard.js       |   235 +
+ .../results/load/html-report/content/js/graph.js   |  1416 +
+ .../load/html-report/content/js/hashtable.js       |   402 +
+ .../load/html-report/content/js/jquery-ui.min.js   |    13 +
+ .../load/html-report/content/js/jquery.cookie.js   |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   176 +
+ .../load/html-report/content/pages/OverTime.html   |   512 +
+ .../html-report/content/pages/ResponseTimes.html   |   373 +
+ .../load/html-report/content/pages/Throughput.html |   463 +
+ .../load/html-report/content/pages/icon-apache.png |   Bin 0 -> 4944 bytes
+ .../results/load/html-report/index.html            |   203 +
+ .../load/html-report/sbadmin2-1.0.7/README.md      |    27 +
+ .../load/html-report/sbadmin2-1.0.7/bower.json     |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 +
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 +
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../results/load/html-report/statistics.json       |    98 +
+ .../results/spike/23120321_Spike_20261130.jtl      | 43178 +++++++++++++++++++
+ .../spike/html-report/content/css/dashboard.css    |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../spike/html-report/content/css/legends.css      |    61 +
+ .../spike/html-report/content/css/theme.blue.css   |   233 +
+ .../spike/html-report/content/js/curvedLines.js    |   483 +
+ .../spike/html-report/content/js/customGraph.js    |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../spike/html-report/content/js/dashboard.js      |   235 +
+ .../results/spike/html-report/content/js/graph.js  |  1416 +
+ .../spike/html-report/content/js/hashtable.js      |   402 +
+ .../spike/html-report/content/js/jquery-ui.min.js  |    13 +
+ .../spike/html-report/content/js/jquery.cookie.js  |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   176 +
+ .../spike/html-report/content/pages/OverTime.html  |   512 +
+ .../html-report/content/pages/ResponseTimes.html   |   373 +
+ .../html-report/content/pages/Throughput.html      |   463 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../results/spike/html-report/index.html           |   203 +
+ .../spike/html-report/sbadmin2-1.0.7/README.md     |    27 +
+ .../spike/html-report/sbadmin2-1.0.7/bower.json    |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 +
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 +
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../results/spike/html-report/statistics.json      |    98 +
+ .../results/stress/23120321_Stress_20261130.jtl    | 24064 +++++++++++
+ .../stress/html-report/content/css/dashboard.css   |    48 +
+ .../html-report/content/css/jquery-ui.min.css      |     7 +
+ .../content/css/jquery-ui.structure.min.css        |     5 +
+ .../content/css/jquery-ui.theme.min.css            |     5 +
+ .../stress/html-report/content/css/legends.css     |    61 +
+ .../stress/html-report/content/css/theme.blue.css  |   233 +
+ .../stress/html-report/content/js/curvedLines.js   |   483 +
+ .../stress/html-report/content/js/customGraph.js   |    50 +
+ .../html-report/content/js/dashboard-commons.js    |   462 +
+ .../stress/html-report/content/js/dashboard.js     |   235 +
+ .../results/stress/html-report/content/js/graph.js |  1416 +
+ .../stress/html-report/content/js/hashtable.js     |   402 +
+ .../stress/html-report/content/js/jquery-ui.min.js |    13 +
+ .../stress/html-report/content/js/jquery.cookie.js |   117 +
+ .../html-report/content/js/jquery.flot.stack.js    |    83 +
+ .../content/js/jquery.numberformatter-1.2.3.min.js |     1 +
+ .../content/js/jquery.tablesorter.min.js           |     2 +
+ .../html-report/content/pages/CustomsGraphs.html   |   176 +
+ .../stress/html-report/content/pages/OverTime.html |   512 +
+ .../html-report/content/pages/ResponseTimes.html   |   373 +
+ .../html-report/content/pages/Throughput.html      |   463 +
+ .../html-report/content/pages/icon-apache.png      |   Bin 0 -> 4944 bytes
+ .../results/stress/html-report/index.html          |   203 +
+ .../stress/html-report/sbadmin2-1.0.7/README.md    |    27 +
+ .../stress/html-report/sbadmin2-1.0.7/bower.json   |    39 +
+ .../bower_components/bootstrap/.bower.json         |    48 +
+ .../bower_components/bootstrap/README.md           |   134 +
+ .../bootstrap/dist/css/bootstrap.min.css           |     6 +
+ .../dist/fonts/glyphicons-halflings-regular.eot    |   Bin 0 -> 20127 bytes
+ .../dist/fonts/glyphicons-halflings-regular.svg    |   288 +
+ .../dist/fonts/glyphicons-halflings-regular.ttf    |   Bin 0 -> 45404 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff   |   Bin 0 -> 23424 bytes
+ .../dist/fonts/glyphicons-halflings-regular.woff2  |   Bin 0 -> 18028 bytes
+ .../bootstrap/dist/js/bootstrap.min.js             |     7 +
+ .../bower_components/flot-axislabels/.bower.json   |    14 +
+ .../bower_components/flot-axislabels/README.md     |   101 +
+ .../flot-axislabels/jquery.flot.axislabels.js      |   466 +
+ .../bower_components/flot.tooltip/.bower.json      |    24 +
+ .../bower_components/flot.tooltip/bower.json       |    13 +
+ .../flot.tooltip/js/excanvas.min.js                |     1 +
+ .../flot.tooltip/js/jquery.flot.js                 |  3168 ++
+ .../flot.tooltip/js/jquery.flot.tooltip.js         |   490 +
+ .../flot.tooltip/js/jquery.flot.tooltip.min.js     |    12 +
+ .../flot.tooltip/js/jquery.flot.tooltip.source.js  |   479 +
+ .../bower_components/flot/.bower.json              |    19 +
+ .../bower_components/flot/.travis.yml              |     3 +
+ .../sbadmin2-1.0.7/bower_components/flot/API.md    |  1498 +
+ .../bower_components/flot/CONTRIBUTING.md          |    98 +
+ .../sbadmin2-1.0.7/bower_components/flot/FAQ.md    |    75 +
+ .../sbadmin2-1.0.7/bower_components/flot/Makefile  |    12 +
+ .../sbadmin2-1.0.7/bower_components/flot/NEWS.md   |  1026 +
+ .../bower_components/flot/PLUGINS.md               |   143 +
+ .../sbadmin2-1.0.7/bower_components/flot/README.md |   110 +
+ .../bower_components/flot/component.json           |     8 +
+ .../bower_components/flot/excanvas.js              |  1428 +
+ .../bower_components/flot/excanvas.min.js          |     1 +
+ .../bower_components/flot/flot.jquery.json         |    27 +
+ .../bower_components/flot/jquery.colorhelpers.js   |   180 +
+ .../bower_components/flot/jquery.flot.canvas.js    |   345 +
+ .../flot/jquery.flot.categories.js                 |   190 +
+ .../bower_components/flot/jquery.flot.crosshair.js |   176 +
+ .../bower_components/flot/jquery.flot.errorbars.js |   353 +
+ .../flot/jquery.flot.fillbetween.js                |   226 +
+ .../bower_components/flot/jquery.flot.image.js     |   241 +
+ .../bower_components/flot/jquery.flot.js           |  3168 ++
+ .../bower_components/flot/jquery.flot.navigate.js  |   346 +
+ .../bower_components/flot/jquery.flot.pie.js       |   820 +
+ .../bower_components/flot/jquery.flot.resize.js    |    59 +
+ .../bower_components/flot/jquery.flot.selection.js |   360 +
+ .../bower_components/flot/jquery.flot.stack.js     |   188 +
+ .../bower_components/flot/jquery.flot.symbol.js    |    71 +
+ .../bower_components/flot/jquery.flot.threshold.js |   142 +
+ .../bower_components/flot/jquery.flot.time.js      |   432 +
+ .../bower_components/flot/package.json             |    11 +
+ .../bower_components/font-awesome/.bower.json      |    36 +
+ .../bower_components/font-awesome/.npmignore       |    42 +
+ .../bower_components/font-awesome/bower.json       |    23 +
+ .../font-awesome/css/font-awesome.css              |  1672 +
+ .../font-awesome/css/font-awesome.min.css          |     4 +
+ .../font-awesome/fonts/FontAwesome.otf             |   Bin 0 -> 85908 bytes
+ .../font-awesome/fonts/fontawesome-webfont.eot     |   Bin 0 -> 56006 bytes
+ .../font-awesome/fonts/fontawesome-webfont.svg     |   520 +
+ .../font-awesome/fonts/fontawesome-webfont.ttf     |   Bin 0 -> 112160 bytes
+ .../font-awesome/fonts/fontawesome-webfont.woff    |   Bin 0 -> 65452 bytes
+ .../font-awesome/less/bordered-pulled.less         |    16 +
+ .../bower_components/font-awesome/less/core.less   |    11 +
+ .../bower_components/font-awesome/less/extras.less |     2 +
+ .../font-awesome/less/fixed-width.less             |     6 +
+ .../font-awesome/less/font-awesome.less            |    17 +
+ .../bower_components/font-awesome/less/icons.less  |   552 +
+ .../bower_components/font-awesome/less/larger.less |    13 +
+ .../bower_components/font-awesome/less/list.less   |    19 +
+ .../bower_components/font-awesome/less/mixins.less |    25 +
+ .../bower_components/font-awesome/less/path.less   |    14 +
+ .../font-awesome/less/rotated-flipped.less         |    20 +
+ .../font-awesome/less/spinning.less                |    29 +
+ .../font-awesome/less/stacked.less                 |    20 +
+ .../font-awesome/less/variables.less               |   561 +
+ .../font-awesome/scss/_bordered-pulled.scss        |    16 +
+ .../bower_components/font-awesome/scss/_core.scss  |    11 +
+ .../font-awesome/scss/_extras.scss                 |    44 +
+ .../font-awesome/scss/_fixed-width.scss            |     6 +
+ .../bower_components/font-awesome/scss/_icons.scss |   552 +
+ .../font-awesome/scss/_larger.scss                 |    13 +
+ .../bower_components/font-awesome/scss/_list.scss  |    19 +
+ .../font-awesome/scss/_mixins.scss                 |    25 +
+ .../bower_components/font-awesome/scss/_path.scss  |    14 +
+ .../font-awesome/scss/_rotated-flipped.scss        |    20 +
+ .../font-awesome/scss/_spinning.scss               |    29 +
+ .../font-awesome/scss/_stacked.scss                |    20 +
+ .../font-awesome/scss/_variables.scss              |   561 +
+ .../font-awesome/scss/font-awesome.scss            |    17 +
+ .../bower_components/jquery/.bower.json            |    37 +
+ .../bower_components/jquery/bower.json             |    27 +
+ .../bower_components/jquery/dist/jquery.js         | 10364 +++++
+ .../bower_components/jquery/dist/jquery.min.js     |     2 +
+ .../bower_components/jquery/dist/jquery.min.map    |     1 +
+ .../bower_components/metisMenu/.bower.json         |    45 +
+ .../bower_components/metisMenu/README.md           |   113 +
+ .../metisMenu/dist/metisMenu.min.css               |    10 +
+ .../metisMenu/dist/metisMenu.min.js                |     9 +
+ .../sbadmin2-1.0.7/dist/css/sb-admin-2.css         |   431 +
+ .../sbadmin2-1.0.7/dist/js/sb-admin-2.js           |    36 +
+ .../html-report/sbadmin2-1.0.7/less/mixins.less    |     1 +
+ .../sbadmin2-1.0.7/less/sb-admin-2.less            |   366 +
+ .../html-report/sbadmin2-1.0.7/less/variables.less |    14 +
+ .../results/stress/html-report/statistics.json     |    98 +
+ hw05-performance/scripts/analyze_jtl.py            |    95 +
+ 513 files changed, 240978 insertions(+)
+
+commit d4359ddf6aa57878869246a85b5169f8610acd64
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:46:33 2026 +0700
+
+    fix(hw05): human review - use Substring test_type=16 in ResponseAssertions to fix regex '[' crash
+
+ hw05-performance/scripts/generate_jmx.py                    | 10 +++++-----
+ hw05-performance/test-plans/23120321_Endurance_20261130.jmx | 10 +++++-----
+ hw05-performance/test-plans/23120321_Load_20261130.jmx      | 10 +++++-----
+ hw05-performance/test-plans/23120321_Spike_20261130.jmx     | 10 +++++-----
+ hw05-performance/test-plans/23120321_Stress_20261130.jmx    | 10 +++++-----
+ 5 files changed, 25 insertions(+), 25 deletions(-)
+
+commit 8ff5cc240a2891597935d1c11d06f60a29f173bb
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Endurance test plan (23120321_Endurance_20261130.jmx)
+
+ .../test-plans/23120321_Endurance_20261130.jmx     | 366 +++++++++++++++++++++
+ 1 file changed, 366 insertions(+)
+
+commit 13fab075987913a49c6a926f0009c9f8901c43cd
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Spike test plan (23120321_Spike_20261130.jmx)
+
+ .../test-plans/23120321_Spike_20261130.jmx         | 366 +++++++++++++++++++++
+ 1 file changed, 366 insertions(+)
+
+commit 775aee88c08d9558b3b2345fe1cdfebaa00e77f4
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Stress test plan (23120321_Stress_20261130.jmx)
+
+ .../test-plans/23120321_Stress_20261130.jmx        | 366 +++++++++++++++++++++
+ 1 file changed, 366 insertions(+)
+
+commit 91e59cbb009b6c23b3822a2a20e346c9d1664314
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Load test plan (23120321_Load_20261130.jmx)
+
+ hw05-performance/scripts/generate_jmx.py           | 343 +++++++++++++++++++
+ .../test-plans/23120321_Load_20261130.jmx          | 366 +++++++++++++++++++++
+ 2 files changed, 709 insertions(+)
