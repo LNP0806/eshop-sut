@@ -9,20 +9,20 @@
 
 ## 1. Bảng tổng hợp 12 lỗi phát hiện
 
-| Bug ID | Mức độ | API & Vị trí mã nguồn | Phân loại | AI bỏ sót? | Test Case phát hiện | Trạng thái |
+| Bug ID | Mức độ | API & Vị trí mã nguồn | Phân loại | AI bỏ sót? | Test Case phát hiện | GitHub Issue |
 | :---: | :---: | :--- | :--- | :---: | :--- | :---: |
-| **BUG-01** | **Critical** | `PUT /api/users/me` (`server.js:124-127`) | Security (SEC-06 Role Escalation) | Chuỗi leo thang (EXT01) | `API1-TC26`, `API1-EXT01` | Đã báo cáo |
-| **BUG-02** | **Critical** | `GET /api/users/me` (`server.js:113`) | Security (SEC-01 Plaintext Password Leak) | **Có (AI bỏ sót)** | `API1-EXT02` | Đã báo cáo |
-| **BUG-03** | **High** | `PUT /api/users/me` (`server.js:118-135`) | Domain Validation (FR-04 Phone/Name) | Một phần (TC07, EXT06) | `API1-TC03..10, TC13, TC15, TC17, EXT06` | Đã báo cáo |
-| **BUG-04** | **High** | `PUT /api/users/me` (`server.js:121-122`) | State Integrity (NULL Overwrite) | **Có (AI bỏ sót)** | `API1-TC16`, `API1-EXT03` | Đã báo cáo |
-| **BUG-05** | **Medium** | `PUT /api/users/me`, `POST /api/products` | Security (SEC-04 XSS) & Schema (HTML 400) | Một phần (TC36 HTML leak) | `API1-TC30,31,36`, `API3-TC30..32,36` | Đã báo cáo |
-| **BUG-06** | **High** | `PUT /api/orders/:id/cancel` (`server.js:328-331`) | State Machine (FR-10 Shipping Cancel) | **Có (AI kỳ vọng sai 200)** | `API2-TC03`, `API2-EXT01` | Đã báo cáo |
-| **BUG-07** | **Critical** | `GET /api/orders/:id` (`server.js:344-349`) | Security (SEC-02 Broken Auth / IDOR) | **Có (AI bỏ sót)** | `API2-EXT02` | Đã báo cáo |
-| **BUG-08** | **High** | `PUT /api/admin/orders/:id/status` (`server.js:550-551`) | State Machine (FR-10 Final State) | **Có (AI bỏ sót)** | `API2-EXT03` | Đã báo cáo |
-| **BUG-09** | **Critical** | `POST /api/products`, `DELETE /api/products/:id` (`server.js:167-196`) | Security (SEC-02 & SEC-03 Missing Auth/RBAC) | Một phần (EXT01, EXT02) | `API3-TC26..28, TC34, EXT01, EXT02` | Đã báo cáo |
-| **BUG-10** | **High** | `POST /api/products` (`server.js:167-177`) | Domain Validation (FR-15 Price/Name/FK) | Một phần (TC09, EXT04, EXT06) | `API3-TC04..07, TC09..14, TC16..18, TC21, EXT04, EXT06` | Đã báo cáo |
-| **BUG-11** | **Medium** | `GET /api/products/:id` (`server.js:162`) | Schema / Data Type Coercion (Even ID) | **Có (AI bỏ sót)** | `API3-EXT03` | Đã báo cáo |
-| **BUG-12** | **Critical** | `GET /api/products?search=` (`server.js:144-149`) | Security (SEC-05 SQL Injection) | **Có (AI bỏ sót)** | `API3-EXT05` | Đã báo cáo |
+| **BUG-01** | **Critical** | `PUT /api/users/me` (`server.js:124-127`) | Security (SEC-06 Role Escalation) | Chuỗi leo thang (EXT01) | `API1-TC26`, `API1-EXT01` | [#56](https://github.com/LNP0806/eshop-sut/issues/56) |
+| **BUG-02** | **Critical** | `GET /api/users/me` (`server.js:113`) | Security (SEC-01 Plaintext Password Leak) | **Có (AI bỏ sót)** | `API1-EXT02` | [#57](https://github.com/LNP0806/eshop-sut/issues/57) |
+| **BUG-03** | **High** | `PUT /api/users/me` (`server.js:118-135`) | Domain Validation (FR-04 Phone/Name) | Một phần (TC07, EXT06) | `API1-TC03..10, TC13, TC15, TC17, EXT06` | [#58](https://github.com/LNP0806/eshop-sut/issues/58) |
+| **BUG-04** | **High** | `PUT /api/users/me` (`server.js:121-122`) | State Integrity (NULL Overwrite) | **Có (AI bỏ sót)** | `API1-TC16`, `API1-EXT03` | [#59](https://github.com/LNP0806/eshop-sut/issues/59) |
+| **BUG-05** | **Medium** | `PUT /api/users/me`, `POST /api/products` | Security (SEC-04 XSS) & Schema (HTML 400) | Một phần (TC36 HTML leak) | `API1-TC30,31,36`, `API3-TC30..32,36` | [#60](https://github.com/LNP0806/eshop-sut/issues/60) |
+| **BUG-06** | **High** | `PUT /api/orders/:id/cancel` (`server.js:328-331`) | State Machine (FR-10 Shipping Cancel) | **Có (AI kỳ vọng sai 200)** | `API2-TC03`, `API2-EXT01` | [#61](https://github.com/LNP0806/eshop-sut/issues/61) |
+| **BUG-07** | **Critical** | `GET /api/orders/:id` (`server.js:344-349`) | Security (SEC-02 Broken Auth / IDOR) | **Có (AI bỏ sót)** | `API2-EXT02` | [#62](https://github.com/LNP0806/eshop-sut/issues/62) |
+| **BUG-08** | **High** | `PUT /api/admin/orders/:id/status` (`server.js:550-551`) | State Machine (FR-10 Final State) | **Có (AI bỏ sót)** | `API2-EXT03` | [#63](https://github.com/LNP0806/eshop-sut/issues/63) |
+| **BUG-09** | **Critical** | `POST /api/products`, `DELETE /api/products/:id` (`server.js:167-196`) | Security (SEC-02 & SEC-03 Missing Auth/RBAC) | Một phần (EXT01, EXT02) | `API3-TC26..28, TC34, EXT01, EXT02` | [#64](https://github.com/LNP0806/eshop-sut/issues/64) |
+| **BUG-10** | **High** | `POST /api/products` (`server.js:167-177`) | Domain Validation (FR-15 Price/Name/FK) | Một phần (TC09, EXT04, EXT06) | `API3-TC04..07, TC09..14, TC16..18, TC21, EXT04, EXT06` | [#65](https://github.com/LNP0806/eshop-sut/issues/65) |
+| **BUG-11** | **Medium** | `GET /api/products/:id` (`server.js:162`) | Schema / Data Type Coercion (Even ID) | **Có (AI bỏ sót)** | `API3-EXT03` | [#55](https://github.com/LNP0806/eshop-sut/issues/55) *(tái xác nhận từ HW05)* |
+| **BUG-12** | **Critical** | `GET /api/products?search=` (`server.js:144-149`) | Security (SEC-05 SQL Injection) | **Có (AI bỏ sót)** | `API3-EXT05` | [#66](https://github.com/LNP0806/eshop-sut/issues/66) |
 
 ---
 
@@ -108,5 +108,33 @@
 
 ---
 
-## 3. Liên kết & Ảnh chụp GitHub Issues
-*(Sẽ tự động cập nhật số Issue `#xx` và chèn ảnh chụp `evidence/github_issues/issue_*.png` ngay sau khi chạy `scripts/publish_hw06_github_issues.py`.)*
+## 3. Liên kết & Ảnh chụp GitHub Issues (`#56` → `#66` & `#55`)
+
+### 3.1 Tổng quan trang GitHub Issues (`[HW06]`)
+![HW06 GitHub Issues List](../evidence/github_issues/github_issues_hw06_list.png)
+
+### 3.2 Ảnh chụp chi tiết từng Issue trên GitHub
+- **BUG-01 (`#56`):** `https://github.com/LNP0806/eshop-sut/issues/56`
+  ![Issue #56](../evidence/github_issues/issue_56.png)
+- **BUG-02 (`#57` — AI Missed):** `https://github.com/LNP0806/eshop-sut/issues/57`
+  ![Issue #57](../evidence/github_issues/issue_57.png)
+- **BUG-03 (`#58`):** `https://github.com/LNP0806/eshop-sut/issues/58`
+  ![Issue #58](../evidence/github_issues/issue_58.png)
+- **BUG-04 (`#59` — AI Missed):** `https://github.com/LNP0806/eshop-sut/issues/59`
+  ![Issue #59](../evidence/github_issues/issue_59.png)
+- **BUG-05 (`#60`):** `https://github.com/LNP0806/eshop-sut/issues/60`
+  ![Issue #60](../evidence/github_issues/issue_60.png)
+- **BUG-06 (`#61` — AI Misjudged):** `https://github.com/LNP0806/eshop-sut/issues/61`
+  ![Issue #61](../evidence/github_issues/issue_61.png)
+- **BUG-07 (`#62` — AI Missed):** `https://github.com/LNP0806/eshop-sut/issues/62`
+  ![Issue #62](../evidence/github_issues/issue_62.png)
+- **BUG-08 (`#63` — AI Missed):** `https://github.com/LNP0806/eshop-sut/issues/63`
+  ![Issue #63](../evidence/github_issues/issue_63.png)
+- **BUG-09 (`#64`):** `https://github.com/LNP0806/eshop-sut/issues/64`
+  ![Issue #64](../evidence/github_issues/issue_64.png)
+- **BUG-10 (`#65`):** `https://github.com/LNP0806/eshop-sut/issues/65`
+  ![Issue #65](../evidence/github_issues/issue_65.png)
+- **BUG-11 (`#55` — Tái xác nhận từ HW05):** `https://github.com/LNP0806/eshop-sut/issues/55`
+  ![Issue #55](../evidence/github_issues/issue_55.png)
+- **BUG-12 (`#66` — AI Missed):** `https://github.com/LNP0806/eshop-sut/issues/66`
+  ![Issue #66](../evidence/github_issues/issue_66.png)
