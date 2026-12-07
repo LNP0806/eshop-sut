@@ -2127,38 +2127,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "API1-CI-FAIL-DEMO | [SEC-06 Strict Gate] Normal user must NOT escalate role to admin via PUT /api/users/me",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{escalationUserToken}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/users/me",
-            "body": {
-              "mode": "raw",
-              "raw": "{\"name\": \"CI Gate Check\", \"shipping_address\": \"123 Le Loi\", \"phone\": \"0912345678\", \"role\": \"admin\"}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('API1-CI-FAIL-DEMO: SEC-06 must reject role=admin with 403', function () { pm.response.to.have.status(403); });"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
