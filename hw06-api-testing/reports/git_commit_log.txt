@@ -1,4 +1,54 @@
-﻿commit a2f8956a9b1fb24b82c9d6e8a9e88ed91e521f21
+﻿commit 0ca2baa0a3a9e3ec019cd89b022dc48aeb8c5c9b
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 12:27:39 2026 +0700
+
+    docs(hw06): embed architecture diagram and GitHub Issues #56-#66 into Main_Report and regenerate PDFs
+
+ .../github_issues/github_issues_hw06_list.png      | Bin 148785 -> 190044 bytes
+ hw06-api-testing/reports/AI_Audit_Report.md        |   3 ++-
+ hw06-api-testing/reports/AI_Audit_Report.pdf       | Bin 211729 -> 217401 bytes
+ hw06-api-testing/reports/AI_Critique.pdf           | Bin 97592 -> 97187 bytes
+ hw06-api-testing/reports/Bug_Report.pdf            | Bin 0 -> 1585695 bytes
+ hw06-api-testing/reports/CICD_Report.pdf           | Bin 361821 -> 361432 bytes
+ hw06-api-testing/reports/Main_Report.md            |  10 +++++++---
+ hw06-api-testing/reports/Main_Report.pdf           | Bin 778681 -> 995613 bytes
+ hw06-api-testing/scripts/export_pdfs.py            |   2 +-
+ .../design/generator_architecture.png              | Bin 0 -> 215197 bytes
+ 10 files changed, 10 insertions(+), 5 deletions(-)
+
+commit a1bb7ef734f8a6c92262ef5f8f1cadd05c62f235
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 12:22:02 2026 +0700
+
+    docs(hw06): attach GitHub Issues #56-#66 (and #55) links and screenshots to Bug_Report.md
+
+ .../evidence/github_issues/created_issues.json     |  57 ++++++++++++++++++++
+ .../github_issues/github_issues_hw06_list.png      | Bin 0 -> 148785 bytes
+ .../evidence/github_issues/issue_55.png            | Bin 0 -> 104029 bytes
+ .../evidence/github_issues/issue_56.png            | Bin 0 -> 118424 bytes
+ .../evidence/github_issues/issue_57.png            | Bin 0 -> 111670 bytes
+ .../evidence/github_issues/issue_58.png            | Bin 0 -> 109639 bytes
+ .../evidence/github_issues/issue_59.png            | Bin 0 -> 113241 bytes
+ .../evidence/github_issues/issue_60.png            | Bin 0 -> 114401 bytes
+ .../evidence/github_issues/issue_61.png            | Bin 0 -> 117950 bytes
+ .../evidence/github_issues/issue_62.png            | Bin 0 -> 113101 bytes
+ .../evidence/github_issues/issue_63.png            | Bin 0 -> 113335 bytes
+ .../evidence/github_issues/issue_64.png            | Bin 0 -> 114828 bytes
+ .../evidence/github_issues/issue_65.png            | Bin 0 -> 116059 bytes
+ .../evidence/github_issues/issue_66.png            | Bin 0 -> 117207 bytes
+ hw06-api-testing/reports/Bug_Report.md             |  58 +++++++++++++++------
+ 15 files changed, 100 insertions(+), 15 deletions(-)
+
+commit 6dc31b0e64972256fbdb985e3f8f22707e839d30
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 11:51:07 2026 +0700
+
+    docs(hw06): export git_commit_log.txt for HW06 API testing procedure
+
+ hw06-api-testing/reports/git_commit_log.txt | 954 ++++++++++++++++++++++++++++
+ 1 file changed, 954 insertions(+)
+
+commit a2f8956a9b1fb24b82c9d6e8a9e88ed91e521f21
 Author: LNP0806 <lamnhatbo0123@gmail.com>
 Date:   Mon Dec 7 11:51:06 2026 +0700
 
@@ -924,31 +974,3 @@ Date:   Mon Nov 30 04:44:18 2026 +0700
 
  .../test-plans/23120321_Endurance_20261130.jmx     | 366 +++++++++++++++++++++
  1 file changed, 366 insertions(+)
-
-commit 13fab075987913a49c6a926f0009c9f8901c43cd
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Spike test plan (23120321_Spike_20261130.jmx)
-
- .../test-plans/23120321_Spike_20261130.jmx         | 366 +++++++++++++++++++++
- 1 file changed, 366 insertions(+)
-
-commit 775aee88c08d9558b3b2345fe1cdfebaa00e77f4
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Stress test plan (23120321_Stress_20261130.jmx)
-
- .../test-plans/23120321_Stress_20261130.jmx        | 366 +++++++++++++++++++++
- 1 file changed, 366 insertions(+)
-
-commit 91e59cbb009b6c23b3822a2a20e346c9d1664314
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Load test plan (23120321_Load_20261130.jmx)
-
- hw05-performance/scripts/generate_jmx.py           | 343 +++++++++++++++++++
- .../test-plans/23120321_Load_20261130.jmx          | 366 +++++++++++++++++++++
- 2 files changed, 709 insertions(+)
