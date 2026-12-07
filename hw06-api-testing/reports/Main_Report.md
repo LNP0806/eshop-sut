@@ -140,13 +140,17 @@ Chi tiết đầy đủ xem tại [`reports/CICD_Report.md`](./CICD_Report.md) v
   - [`SKILL.md`](../skills/api-test-generator-agent/SKILL.md): Đặc tả Agent Skill tái sử dụng.
   - [`design/pseudocode.py`](../skills/api-test-generator-agent/design/pseudocode.py): Pseudocode đầy đủ 5 tầng (`Spec Ingestion` → `Domain/BVA Extractor` → `State Transition Generator` → `Security Rule Mapper SEC-01..07` → `Schema & Postman Synthesizer + Human Audit Gate`).
   - [`scripts/generate_api_tests.py`](../skills/api-test-generator-agent/scripts/generate_api_tests.py): CLI thực thi thật, đã chạy thử trên `POST /api/products` sinh tự động **44 test cases**, `audit_checklist.md`, và `generated_collection.postman_collection.json` tại `demo-run/`.
-- **Sơ đồ Kiến trúc tự vẽ (Self-drawn Diagram — Anti-AI-Cheat):**
-  - File ảnh sơ đồ do sinh viên tự thiết kế & tự vẽ đặt tại: `skills/api-test-generator-agent/design/generator_architecture.png` *(xem hướng dẫn bố cục 5 tầng + Human Audit feedback loop tại [`design/architecture_spec.md`](../skills/api-test-generator-agent/design/architecture_spec.md))*.
+- **Sơ đồ Kiến trúc (Diagram):**
+  ![AI-Driven API Test Generator Architecture](../skills/api-test-generator-agent/design/generator_architecture.png)
 
 ---
 
-## 8. Tổng hợp Lỗi & Tài liệu Đính kèm
+## 8. Tổng hợp Lỗi (GitHub Issues `#56` → `#66` & `#55`) & Tài liệu Đính kèm
 - **Bug Report chi tiết (12 bugs):** [`reports/Bug_Report.md`](./Bug_Report.md) — gồm 5 Critical, 5 High, 2 Medium; có **7 lỗi AI bỏ sót/đánh giá sai** được tìm ra nhờ Human Audit & Extension.
+- **GitHub Issues đã đăng:** [#56](https://github.com/LNP0806/eshop-sut/issues/56) (BUG-01), [#57](https://github.com/LNP0806/eshop-sut/issues/57) (BUG-02), [#58](https://github.com/LNP0806/eshop-sut/issues/58) (BUG-03), [#59](https://github.com/LNP0806/eshop-sut/issues/59) (BUG-04), [#60](https://github.com/LNP0806/eshop-sut/issues/60) (BUG-05), [#61](https://github.com/LNP0806/eshop-sut/issues/61) (BUG-06), [#62](https://github.com/LNP0806/eshop-sut/issues/62) (BUG-07), [#63](https://github.com/LNP0806/eshop-sut/issues/63) (BUG-08), [#64](https://github.com/LNP0806/eshop-sut/issues/64) (BUG-09), [#65](https://github.com/LNP0806/eshop-sut/issues/65) (BUG-10), [#55](https://github.com/LNP0806/eshop-sut/issues/55) (BUG-11), [#66](https://github.com/LNP0806/eshop-sut/issues/66) (BUG-12).
+
+![HW06 GitHub Issues List](../evidence/github_issues/github_issues_hw06_list.png)
+
 - **Excel Test Cases & Summary:** [`test-cases/23120321_HW06_TestCases.xlsx`](../test-cases/23120321_HW06_TestCases.xlsx).
 - **AI Audit Report:** [`reports/AI_Audit_Report.md`](./AI_Audit_Report.md) (`.pdf`).
 - **AI Critique (200–300 từ):** [`reports/AI_Critique.md`](./AI_Critique.md) (`.pdf`).
