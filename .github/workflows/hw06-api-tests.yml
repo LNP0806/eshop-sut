@@ -1,0 +1,81 @@
+name: HW06 API Testing (Newman CI/CD)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'backend/**'
+      - 'hw06-api-testing/**'
+      - '.github/workflows/hw06-api-tests.yml'
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Daily automated API Monitor at 02:00 UTC (09:00 UTC+7)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    name: Run EShop Newman API Regression Suite (23120321)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install EShop Backend dependencies
+        working-directory: backend
+        run: npm install
+
+      - name: Install HW06 Newman & HTML Extra dependencies
+        working-directory: hw06-api-testing
+        run: npm ci
+
+      - name: Start EShop Backend Server on 127.0.0.1:3000
+        working-directory: backend
+        run: |
+          nohup node server.js > backend.log 2>&1 &
+          echo $! > backend.pid
+          for i in $(seq 1 20); do
+            if curl -s -f http://127.0.0.1:3000/api/products > /dev/null; then
+              echo "EShop backend is ready on http://127.0.0.1:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend failed to start:"
+          cat backend.log
+          exit 1
+
+      - name: Run Newman CI API Test Suite (X-Student-Id 23120321)
+        working-directory: hw06-api-testing
+        run: |
+          mkdir -p results
+          npx newman run postman/23120321_EShop_HW06_CI.postman_collection.json \
+            -e postman/23120321_EShop_CI.postman_environment.json \
+            --color off --disable-unicode \
+            -r cli,htmlextra,json \
+            --reporter-htmlextra-export results/newman_ci_report.html \
+            --reporter-htmlextra-title "HW06 CI API Regression Report - 23120321" \
+            --reporter-json-export results/newman_ci_summary.json
+
+      - name: Upload Newman CI HTML & JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-ci-report-23120321
+          path: |
+            hw06-api-testing/results/newman_ci_report.html
+            hw06-api-testing/results/newman_ci_summary.json
+          retention-days: 30
+
+      - name: Stop Backend Server
+        if: always()
+        working-directory: backend
+        run: |
+          if [ -f backend.pid ]; then kill $(cat backend.pid) || true; fi
