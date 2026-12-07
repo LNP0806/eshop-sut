@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "23120321_EShop_HW06_DataDriven_Suite",
+    "description": "Data-Driven Testing (Collection Runner / Newman -d CSV) demonstrating Postman parameterized runs for all 3 APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get(\"studentId\") || pm.collectionVariables.get(\"studentId\") || \"23120321\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: sid });",
+          "console.log(\"[X-Student-Id] \" + sid + \" | \" + pm.request.method + \" \" + pm.request.url.toString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Header X-Student-Id: 23120321 is attached\", function () {",
+          "  pm.expect(pm.request.headers.get(\"X-Student-Id\")).to.eql(\"23120321\");",
+          "});",
+          "pm.test(\"Response time is acceptable (< 2000ms)\", function () {",
+          "  pm.expect(pm.response.responseTime).to.be.below(2000);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "studentId",
+      "value": "23120321"
+    },
+    {
+      "key": "invalidJwt",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTk5LCJyb2xlIjoiYWRtaW4ifQ.INVALID_SIG_23120321"
+    },
+    {
+      "key": "algNoneJwt",
+      "value": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpZCI6MSwicm9sZSI6ImFkbWluIn0."
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "otherUserToken",
+      "value": ""
+    },
+    {
+      "key": "disposableUserToken",
+      "value": ""
+    },
+    {
+      "key": "escalationUserToken",
+      "value": ""
+    },
+    {
+      "key": "escalationEmail",
+      "value": ""
+    },
+    {
+      "key": "order_id",
+      "value": "1"
+    },
+    {
+      "key": "order_b_id",
+      "value": "2"
+    },
+    {
+      "key": "created_id",
+      "value": "1"
+    },
+    {
+      "key": "prev_product_id",
+      "value": "0"
+    }
+  ],
+  "item": [
+    {
+      "name": "API1_DDT_UsersMe",
+      "item": [
+        {
+          "name": "DDT Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"userToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DDT PUT /api/users/me - {{case_id}}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"{{name}}\", \"shipping_address\": \"{{shipping_address}}\", \"phone\": \"{{phone}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const exp = parseInt(pm.iterationData.get(\"expected_status\"), 10);",
+                  "pm.test(\"DDT \" + pm.iterationData.get(\"case_id\") + \" expects HTTP \" + exp, function () {",
+                  "  pm.response.to.have.status(exp);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API2_DDT_OrdersCancel",
+      "item": [
+        {
+          "name": "DDT Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"userToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DDT PUT /api/orders/{{order_id}}/cancel - {{case_id}}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{order_id}}/cancel",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const exp = parseInt(pm.iterationData.get(\"expected_status\"), 10);",
+                  "pm.test(\"DDT \" + pm.iterationData.get(\"case_id\") + \" expects HTTP \" + exp, function () {",
+                  "  pm.response.to.have.status(exp);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API3_DDT_ProductsCreate",
+      "item": [
+        {
+          "name": "DDT Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@eshop.com\", \"password\": \"Admin123!\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"adminToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DDT POST /api/products - {{case_id}}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"{{name}}\", \"price\": {{price}}, \"description\": \"{{description}}\", \"imageUrl\": \"\", \"category_id\": {{category_id}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const exp = parseInt(pm.iterationData.get(\"expected_status\"), 10);",
+                  "pm.test(\"DDT \" + pm.iterationData.get(\"case_id\") + \" expects HTTP \" + exp, function () {",
+                  "  pm.response.to.have.status(exp);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

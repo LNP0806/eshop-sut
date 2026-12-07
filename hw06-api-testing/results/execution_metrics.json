@@ -1,0 +1,1748 @@
+{
+  "full": {
+    "newman_stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 132,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 426,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 132,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 207,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 132,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 552,
+        "pending": 0,
+        "failed": 105
+      },
+      "testScripts": {
+        "total": 264,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 162,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "summary": {
+      "API1": {
+        "executed": 42,
+        "passed": 22,
+        "failed": 20
+      },
+      "API2": {
+        "executed": 42,
+        "passed": 38,
+        "failed": 4
+      },
+      "API3": {
+        "executed": 42,
+        "passed": 14,
+        "failed": 28
+      },
+      "TOTAL": {
+        "executed": 126,
+        "passed": 74,
+        "failed": 52
+      }
+    },
+    "by_tc": {
+      "API1-TC01": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC02": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC03": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC03: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC04": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC04: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC04: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC05": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC05: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC05: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC06": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC06: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC06: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC07": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC07: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC07: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC08": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC08: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC08: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC09": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC09: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC09: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC10": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC10: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC10: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC11": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC12": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC13": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC13: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC13: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC14": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC15": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC15: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC15: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC16": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC16: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC16: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC17": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC17: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC17: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC18": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC19": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC20": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC21": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC22": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC23": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC24": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC25": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC26": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC26: Status is 403: expected response to have status code 403 but got 200",
+          "API1-TC26: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-TC26 [Follow-up Verify]: role equals user: expected 'admin' to deeply equal 'user'",
+          "API1-TC26: Status is 403: expected response to have status code 403 but got 200",
+          "API1-TC26: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-TC26 [Follow-up Verify]: role equals user: expected 'admin' to deeply equal 'user'"
+        ],
+        "assertions_total": 10,
+        "assertions_failed": 6
+      },
+      "API1-TC27": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC28": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC29": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC30": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC30: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC30: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC31": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-TC31: Status is 400: expected response to have status code 400 but got 200",
+          "API1-TC31: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API1-TC32": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC33": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC34": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC35": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC36": {
+        "passed": false,
+        "actual_status": 400,
+        "errors": [
+          "API1-TC36: Response Content-Type is JSON & matches error schema: expected 'text/html; charset=utf-8' to include 'application/json'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 1
+      },
+      "API1-EXT01": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-EXT01: Status is 403: expected response to have status code 403 but got 200",
+          "API1-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-EXT01: Re-login MUST NOT return escalated admin role (SEC-06): expected 'admin' to deeply equal 'user'",
+          "API1-EXT01: Status is 403: expected response to have status code 403 but got 200",
+          "API1-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-EXT01: Re-login MUST NOT return escalated admin role (SEC-06): expected 'admin' to deeply equal 'user'"
+        ],
+        "assertions_total": 10,
+        "assertions_failed": 6
+      },
+      "API1-EXT02": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-EXT02 [Follow-up SEC-01]: GET /api/users/me must NOT expose password: expected { id: 2, name: 'Readback Check', …(8) } to not have property 'password'",
+          "API1-EXT02 [Follow-up SEC-01]: GET /api/users/me must NOT expose reset_token: expected { id: 2, name: 'Readback Check', …(8) } to not have property 'reset_token'",
+          "API1-EXT02 [Follow-up SEC-01]: GET /api/users/me must NOT expose password: expected { id: 2, name: 'Readback Check', …(8) } to not have property 'password'",
+          "API1-EXT02 [Follow-up SEC-01]: GET /api/users/me must NOT expose reset_token: expected { id: 2, name: 'Readback Check', …(8) } to not have property 'reset_token'"
+        ],
+        "assertions_total": 10,
+        "assertions_failed": 4
+      },
+      "API1-EXT03": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-EXT03: Status is 400: expected response to have status code 400 but got 200",
+          "API1-EXT03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-EXT03 [Follow-up State]: phone must NOT be overwritten to null: expected null not to be null",
+          "API1-EXT03 [Follow-up State]: shipping_address must NOT be overwritten to null: expected null not to be null",
+          "API1-EXT03: Status is 400: expected response to have status code 400 but got 200",
+          "API1-EXT03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-EXT03 [Follow-up State]: phone must NOT be overwritten to null: expected null not to be null",
+          "API1-EXT03 [Follow-up State]: shipping_address must NOT be overwritten to null: expected null not to be null",
+          "API1-EXT03: Status is 400: expected response to have status code 400 but got 200",
+          "API1-EXT03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API1-EXT03 [Follow-up State]: phone must NOT be overwritten to null: expected null not to be null",
+          "API1-EXT03 [Follow-up State]: shipping_address must NOT be overwritten to null: expected null not to be null"
+        ],
+        "assertions_total": 18,
+        "assertions_failed": 12
+      },
+      "API1-EXT04": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-EXT05": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-EXT06": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API1-EXT06: Status is 400: expected response to have status code 400 but got 200",
+          "API1-EXT06: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API2-TC01": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC02": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC03": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API2-TC03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-TC03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-TC03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-TC03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-TC03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-TC03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-TC03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-TC03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 16,
+        "assertions_failed": 8
+      },
+      "API2-TC04": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC05": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 12,
+        "assertions_failed": 0
+      },
+      "API2-TC06": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC07": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC08": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 12,
+        "assertions_failed": 0
+      },
+      "API2-TC09": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC10": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC11": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC12": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC13": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC14": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC15": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC16": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC17": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC18": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC19": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC20": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC21": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC22": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC23": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC24": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC25": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC26": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC27": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC28": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC29": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC30": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC31": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC32": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC33": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC34": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC35": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC36": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 3,
+        "assertions_failed": 0
+      },
+      "API2-EXT01": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API2-EXT01: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT01 [Follow-up Verify]: status equals shipping: expected 'canceled' to deeply equal 'shipping'",
+          "API2-EXT01: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT01 [Follow-up Verify]: status equals shipping: expected 'canceled' to deeply equal 'shipping'",
+          "API2-EXT01: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT01 [Follow-up Verify]: status equals shipping: expected 'canceled' to deeply equal 'shipping'",
+          "API2-EXT01: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT01 [Follow-up Verify]: status equals shipping: expected 'canceled' to deeply equal 'shipping'",
+          "API2-EXT01: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT01 [Follow-up Verify]: status equals shipping: expected 'canceled' to deeply equal 'shipping'"
+        ],
+        "assertions_total": 25,
+        "assertions_failed": 15
+      },
+      "API2-EXT02": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API2-EXT02: Status is 401: expected response to have status code 401 but got 200",
+          "API2-EXT02: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT02: Status is 401: expected response to have status code 401 but got 200",
+          "API2-EXT02: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 8,
+        "assertions_failed": 4
+      },
+      "API2-EXT03": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API2-EXT03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API2-EXT03: Status is 400: expected response to have status code 400 but got 200",
+          "API2-EXT03: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 12,
+        "assertions_failed": 6
+      },
+      "API2-EXT04": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-EXT05": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-EXT06": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API3-TC01": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC02": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC03": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC04": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC04: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC04: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC05": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC05: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC05: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC06": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC06: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC06: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC07": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC07: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC07: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC08": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC09": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC09: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC09: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC10": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC10: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC10: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC11": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC11: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC11: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC12": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC12: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC12: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC13": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC13: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC13: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC14": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC14: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC14: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC15": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC16": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC16: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC16: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC17": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC17: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC17: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC18": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC18: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC18: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC19": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC20": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC21": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC21: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC21: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC22": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC23": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 5,
+        "assertions_failed": 0
+      },
+      "API3-TC24": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC25": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC26": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC26: Status is 401: expected response to have status code 401 but got 200",
+          "API3-TC26: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC27": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC27: Status is 403: expected response to have status code 403 but got 200",
+          "API3-TC27: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC28": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC28: Status is 403: expected response to have status code 403 but got 200",
+          "API3-TC28: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC29": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC30": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC30: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC30: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC31": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC31: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC31: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC32": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC32: Status is 400: expected response to have status code 400 but got 200",
+          "API3-TC32: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC33": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC34": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-TC34: Status is 401: expected response to have status code 401 but got 200",
+          "API3-TC34: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-TC35": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 5,
+        "assertions_failed": 0
+      },
+      "API3-TC36": {
+        "passed": false,
+        "actual_status": 400,
+        "errors": [
+          "API3-TC36: Response Content-Type is JSON & matches error schema: expected 'text/html; charset=utf-8' to include 'application/json'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 1
+      },
+      "API3-EXT01": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-EXT01: Status is 401: expected response to have status code 401 but got 200",
+          "API3-EXT01: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-EXT02": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-EXT02: Status is 403: expected response to have status code 403 but got 200",
+          "API3-EXT02: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'",
+          "API3-EXT02: Status is 403: expected response to have status code 403 but got 200",
+          "API3-EXT02: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 8,
+        "assertions_failed": 4
+      },
+      "API3-EXT03": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-EXT03 [Follow-up Schema]: price must be number even on even product ID: expected 'string' to deeply equal 'number'",
+          "API3-EXT03 [Follow-up Schema]: price must be number even on even product ID: expected 'string' to deeply equal 'number'"
+        ],
+        "assertions_total": 10,
+        "assertions_failed": 2
+      },
+      "API3-EXT04": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-EXT04: Status is 400: expected response to have status code 400 but got 200",
+          "API3-EXT04: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      },
+      "API3-EXT05": {
+        "passed": false,
+        "actual_status": 500,
+        "errors": [
+          "API3-EXT05: Status is 200: expected response to have status code 200 but got 500"
+        ],
+        "assertions_total": 3,
+        "assertions_failed": 1
+      },
+      "API3-EXT06": {
+        "passed": false,
+        "actual_status": 200,
+        "errors": [
+          "API3-EXT06: Status is 400: expected response to have status code 400 but got 200",
+          "API3-EXT06: Response Content-Type is JSON & matches error schema: expected data to satisfy schema but found following errors: \ndata should NOT have additional properties, data should NOT have additional properties, data should have required property 'error'"
+        ],
+        "assertions_total": 4,
+        "assertions_failed": 2
+      }
+    }
+  },
+  "ci": {
+    "newman_stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 80,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 264,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 80,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 138,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 80,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 338,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 160,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 104,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "summary": {
+      "API1": {
+        "executed": 22,
+        "passed": 22,
+        "failed": 0
+      },
+      "API2": {
+        "executed": 38,
+        "passed": 38,
+        "failed": 0
+      },
+      "API3": {
+        "executed": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "TOTAL": {
+        "executed": 74,
+        "passed": 74,
+        "failed": 0
+      }
+    },
+    "by_tc": {
+      "API1-TC01": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC02": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC11": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC12": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC14": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC18": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC19": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC20": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC21": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC22": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC23": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC24": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC25": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC27": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC28": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC29": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC32": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API1-TC33": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC34": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-TC35": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-EXT04": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API1-EXT05": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC01": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC02": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC04": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC05": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 12,
+        "assertions_failed": 0
+      },
+      "API2-TC06": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC07": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC08": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 12,
+        "assertions_failed": 0
+      },
+      "API2-TC09": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC10": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC11": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC12": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC13": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC14": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC15": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC16": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC17": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC18": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC19": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC20": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC21": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC22": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC23": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC24": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC25": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC26": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC27": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC28": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC29": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC30": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-TC31": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 8,
+        "assertions_failed": 0
+      },
+      "API2-TC32": {
+        "passed": true,
+        "actual_status": 400,
+        "errors": [],
+        "assertions_total": 20,
+        "assertions_failed": 0
+      },
+      "API2-TC33": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC34": {
+        "passed": true,
+        "actual_status": 401,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC35": {
+        "passed": true,
+        "actual_status": 403,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API2-TC36": {
+        "passed": true,
+        "actual_status": 404,
+        "errors": [],
+        "assertions_total": 3,
+        "assertions_failed": 0
+      },
+      "API2-EXT04": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-EXT05": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API2-EXT06": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 15,
+        "assertions_failed": 0
+      },
+      "API3-TC01": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC02": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC03": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC08": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC15": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC19": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC20": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC22": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC23": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 5,
+        "assertions_failed": 0
+      },
+      "API3-TC24": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC25": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC29": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 10,
+        "assertions_failed": 0
+      },
+      "API3-TC33": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 4,
+        "assertions_failed": 0
+      },
+      "API3-TC35": {
+        "passed": true,
+        "actual_status": 200,
+        "errors": [],
+        "assertions_total": 5,
+        "assertions_failed": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+case_id,order_id,expected_status
+DDT-A2-01,999999,404
+DDT-A2-02,0,404
+DDT-A2-03,-1,404
+DDT-A2-04,abc,404
+DDT-A2-05,1.5,404
+DDT-A2-06,null,404

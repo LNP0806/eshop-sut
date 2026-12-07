@@ -1,0 +1,6 @@
+case_id,name,shipping_address,phone,expected_status
+DDT-A1-01,Nguyen Van An,123 Le Loi Q1,0912345678,200
+DDT-A1-02,Tran Thi Binh,45 Nguyen Hue Q1,02812345678,200
+DDT-A1-03,Le Van Cuong,77 Hai Ba Trung,091234567,400
+DDT-A1-04,Pham Minh Duc,88 Vo Van Tan,1912345678,400
+DDT-A1-05,Hoang Thu Ha,99 Pasteur,09123abcde,400

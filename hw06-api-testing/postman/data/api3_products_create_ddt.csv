@@ -1,0 +1,6 @@
+case_id,name,price,description,category_id,expected_status
+DDT-A3-01,DDT Valid Phone,15000000,Valid item,1,200
+DDT-A3-02,DDT Min Price,1,Lower positive bound,2,200
+DDT-A3-03,DDT Zero Price,0,Invalid zero price,3,400
+DDT-A3-04,DDT Negative Price,-50000,Invalid negative,1,400
+DDT-A3-05,DDT Invalid Cat,200000,Non-existent category,9999,400
