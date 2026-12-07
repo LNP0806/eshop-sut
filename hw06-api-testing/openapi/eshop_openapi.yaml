@@ -1,0 +1,612 @@
+openapi: 3.0.3
+info:
+  title: EShop Backend API Specification (HW06 Audited)
+  version: 2.0.0
+  description: >
+    OpenAPI 3.0.3 specification converted from api_specification.md and audited
+    against System Requirements Specification (README.md: FR-01..FR-19, SEC-01..SEC-07)
+    for HW06 API Testing (MSSV: 23120321).
+servers:
+  - url: http://localhost:3000
+    description: Local EShop Backend Server
+  - url: http://127.0.0.1:3000
+    description: CI/CD Loopback EShop Backend Server
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    StudentIdHeader:
+      name: X-Student-Id
+      in: header
+      required: true
+      description: Mandatory student identifier attached via Postman Pre-request Script.
+      schema:
+        type: string
+        example: "23120321"
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          example: "Unauthorized"
+    MessageResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: "test@eshop.com"
+        password:
+          type: string
+          example: "Test1234!"
+    LoginResponse:
+      type: object
+      required: [message, token, user]
+      properties:
+        message:
+          type: string
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/UserProfile"
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: "Nguyen Van A"
+        email:
+          type: string
+          format: email
+          example: "test@domain.com"
+        password:
+          type: string
+          minLength: 8
+          description: "FR-01: >=8 chars, uppercase, lowercase, digit, special char (@$!%*?&)"
+          example: "Password123!"
+    UserProfile:
+      type: object
+      required: [id, name, email, role]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [user, admin]
+        shipping_address:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+          pattern: "^0[0-9]{9,10}$"
+      additionalProperties: false
+    UpdateProfileRequest:
+      type: object
+      description: "FR-04 & SEC-06: Only name, shipping_address, phone are allowed; email and role MUST NOT be modifiable."
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: "Nguyen Van A"
+        shipping_address:
+          type: string
+          maxLength: 500
+          example: "123 Le Loi, Q1, TP.HCM"
+        phone:
+          type: string
+          pattern: "^0[0-9]{9,10}$"
+          example: "0912345678"
+      additionalProperties: false
+    ProductInput:
+      type: object
+      description: "FR-15 & FR-12: Admin-only product creation/update payload."
+      required: [name, price, category_id]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: "Tai nghe Sony WH-1000XM5"
+        price:
+          type: number
+          exclusiveMinimum: 0
+          example: 7500000
+        description:
+          type: string
+          example: "Chống ồn chủ động cao cấp"
+        imageUrl:
+          type: string
+          format: uri
+          example: "https://placehold.co/300x300/png"
+        category_id:
+          type: integer
+          minimum: 1
+          example: 3
+    Product:
+      type: object
+      required: [id, name, price, category_id]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        description:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        category_id:
+          type: integer
+    ProductCreatedResponse:
+      type: object
+      required: [message, id]
+      properties:
+        message:
+          type: string
+          example: "Product created"
+        id:
+          type: integer
+          minimum: 1
+    CheckoutRequest:
+      type: object
+      required: [shipping_address]
+      properties:
+        total_amount:
+          type: number
+          description: "FR-08: Backend MUST recalculate total_amount from cart and ignore client value."
+        shipping_address:
+          type: string
+          minLength: 1
+    Order:
+      type: object
+      required: [id, user_id, total_amount, status, shipping_address]
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        total_amount:
+          type: number
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+        shipping_address:
+          type: string
+        created_at:
+          type: string
+    OrderStatusUpdateRequest:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+
+paths:
+  /api/register:
+    post:
+      tags: [Pool A - Authentication]
+      summary: Register a new user account (FR-01)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "200":
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, id]
+                properties:
+                  message:
+                    type: string
+                  id:
+                    type: integer
+        "400":
+          description: Invalid email/password format or duplicate email
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/login:
+    post:
+      tags: [Pool A - Authentication]
+      summary: Authenticate user and return JWT (FR-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Account temporarily locked after 3 consecutive failures
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/users/me:
+    get:
+      tags: [Pool A - Users]
+      summary: Get current authenticated user's profile (FR-04)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Authenticated user profile (MUST NOT expose password or reset_token per SEC-01)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Missing JWT token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Invalid or expired JWT token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      tags: [Pool A - Users]
+      summary: "[HW06 API 1] Update current user's personal profile (FR-04, SEC-02, SEC-06)"
+      description: >
+        Updates authenticated user's basic profile fields (name, shipping_address, phone).
+        Must reject invalid phone format (must start with 0 and have 10-11 digits),
+        must ignore/reject attempts to alter email or role (SEC-06).
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Validation error (invalid phone, empty name, forbidden field modification)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing Authorization header / token (SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Invalid/expired JWT token or unauthorized role escalation attempt (SEC-02, SEC-06)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/products:
+    get:
+      tags: [Pool A - Products]
+      summary: List or search products (FR-05)
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      tags: [Pool C - Admin Products]
+      summary: "[HW06 API 3] Create a new product - Admin only (FR-15, FR-12, SEC-02, SEC-03)"
+      description: >
+        Requires valid JWT with role = 'admin' (FR-12, SEC-02, SEC-03).
+        Validates name (required, <= 255 chars), price (required, number > 0),
+        and category_id (required, existing category).
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Product created (Note: spec/SUT returns 200 in current implementation)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductCreatedResponse"
+        "400":
+          description: Invalid input (missing/long name, price <= 0, invalid category_id)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing JWT token (SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Non-admin user or invalid JWT (FR-12, SEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/products/{id}:
+    get:
+      tags: [Pool A - Products]
+      summary: Get product details by ID (FR-06)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Product detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags: [Pool C - Admin Products]
+      summary: Delete product by ID - Admin only (FR-15, FR-12)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /api/checkout:
+    post:
+      tags: [Pool B - Cart & Orders]
+      summary: Create an order from cart (FR-08)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+      responses:
+        "200":
+          description: Order created in pending state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, orderId]
+                properties:
+                  message:
+                    type: string
+                  orderId:
+                    type: integer
+
+  /api/orders/{id}:
+    get:
+      tags: [Pool B - Cart & Orders]
+      summary: Get order details by ID (FR-11)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/orders/{id}/cancel:
+    put:
+      tags: [Pool B - Cart & Orders]
+      summary: "[HW06 API 2] Cancel own order according to FR-10 State Machine"
+      description: >
+        Transitions the authenticated owner's order to 'canceled'.
+        Per FR-10, user cancellation is ONLY permitted when current status is
+        'pending' or 'confirmed'. Orders in 'shipping', 'delivered', or 'canceled'
+        MUST be rejected with HTTP 400. Must prevent IDOR (canceling another user's order).
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          description: Target order ID owned by authenticated user
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Order canceled successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Invalid state transition (order is shipping, delivered, or already canceled) or invalid ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing JWT token (SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Invalid JWT token or forbidden access to another user's order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Order not found or not owned by authenticated user (IDOR protection)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/admin/orders/{id}/status:
+    put:
+      tags: [Pool C - Admin Orders]
+      summary: Update order state - Admin only (FR-10, FR-18, SEC-03)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderStatusUpdateRequest"
+      responses:
+        "200":
+          description: Order status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Invalid state transition
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Non-admin user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/admin/users:
+    get:
+      tags: [Pool C - Admin Users]
+      summary: List all users - Admin only (FR-19, SEC-03)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: List of users without passwords
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserProfile"
+        "403":
+          description: Non-admin user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"

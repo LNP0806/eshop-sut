@@ -1,0 +1,17 @@
+{
+  "name": "eshop-hw06-api-testing",
+  "version": "1.0.0",
+  "description": "HW06 API Testing suite for EShop SUT (MSSV: 23120321)",
+  "private": true,
+  "scripts": {
+    "test:full": "newman run postman/23120321_EShop_HW06.postman_collection.json -e postman/23120321_EShop_Local.postman_environment.json -r cli,htmlextra,json --reporter-htmlextra-export results/newman_report.html --reporter-htmlextra-title \"HW06 API Testing Report - 23120321\" --reporter-json-export results/newman_summary.json",
+    "test:ci": "newman run postman/23120321_EShop_HW06_CI.postman_collection.json -e postman/23120321_EShop_CI.postman_environment.json -r cli,htmlextra,json --reporter-htmlextra-export results/newman_ci_report.html --reporter-htmlextra-title \"HW06 CI API Regression Report - 23120321\" --reporter-json-export results/newman_ci_summary.json",
+    "test:ddt:api1": "newman run postman/23120321_EShop_HW06_DDT.postman_collection.json --folder \"API1_DDT_UsersMe\" -e postman/23120321_EShop_Local.postman_environment.json -d postman/data/api1_users_me_ddt.csv -r cli,htmlextra --reporter-htmlextra-export results/newman_ddt_api1.html",
+    "test:ddt:api2": "newman run postman/23120321_EShop_HW06_DDT.postman_collection.json --folder \"API2_DDT_OrdersCancel\" -e postman/23120321_EShop_Local.postman_environment.json -d postman/data/api2_orders_cancel_ddt.csv -r cli,htmlextra --reporter-htmlextra-export results/newman_ddt_api2.html",
+    "test:ddt:api3": "newman run postman/23120321_EShop_HW06_DDT.postman_collection.json --folder \"API3_DDT_ProductsCreate\" -e postman/23120321_EShop_Local.postman_environment.json -d postman/data/api3_products_create_ddt.csv -r cli,htmlextra --reporter-htmlextra-export results/newman_ddt_api3.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
