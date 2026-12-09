@@ -20,7 +20,8 @@ blockquote { border-left: 4px solid #0969da; margin: 10px 0; padding: 4px 12px; 
 img { max-width: 100%; height: auto; border: 1px solid #d0d7de; border-radius: 6px; margin: 8px 0; }
 """
 
-for name in ["Main_Report", "AI_Audit_Report", "AI_Critique", "CICD_Report", "Bug_Report"]:
+# Note: AI_Audit_Report.pdf is generated directly from the official FIT@HCMUS [AI-02] .docx template via build_ai_audit_from_template.py
+for name in ["Main_Report", "AI_Critique", "CICD_Report", "Bug_Report"]:
     md_path = os.path.join(REPORTS_DIR, f"{name}.md")
     html_path = os.path.join(REPORTS_DIR, f"{name}.tmp.html")
     pdf_path = os.path.join(REPORTS_DIR, f"{name}.pdf")
