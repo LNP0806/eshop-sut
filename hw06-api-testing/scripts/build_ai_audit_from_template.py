@@ -237,7 +237,6 @@ def set_cell_highlighted_runs(cell, parts, font_size=9.5):
         run.font.name = "Calibri"
         run.font.size = Pt(font_size)
         if is_hl:
-            run.font.highlight_color = WD_COLOR_INDEX.YELLOW
             run.bold = True
 
 
@@ -361,7 +360,7 @@ def build_md():
         "- Thêm 1 hàng cho mỗi artifact AI sinh (`OpenAPI spec`, `test cases`, `Postman/Newman scripts`, `CI/CD workflow`, `Agent Skill`).",
         "- Dán nguyên văn prompt — KHÔNG paraphrase; trích nguyên văn output AI.",
         "- Gắn nhãn `VALID` / `INVALID` / `INCOMPLETE`; lý do dẫn chiếu ISTQB Foundation Level, RFC hoặc OWASP API Top 10.",
-        "- Hiển thị bản SV sửa với phần thay đổi được tô sáng (<mark>màu vàng</mark>). Hàng mẫu in nghiêng đã được thay thế hoàn toàn.",
+        "- Hiển thị bản SV sửa với phần thay đổi được **in đậm** rõ ràng. Hàng mẫu in nghiêng đã được thay thế hoàn toàn.",
         "",
         "## 3. Bảng Audit — 1 hàng / artifact",
         "",
@@ -374,7 +373,7 @@ def build_md():
         c2 = art["output"].replace("\n", "<br>").replace("|", "\\|")
         c3 = f"**{art['verdict']}**"
         c4 = art["reason"].replace("|", "\\|")
-        c5 = "".join(f"<mark>**{t}**</mark>" if hl else t for t, hl in art["sv_edit"]).replace("|", "\\|")
+        c5 = "".join(f"**{t}**" if hl else t for t, hl in art["sv_edit"]).replace("|", "\\|")
         lines.append(f"| {c1} | {c2} | {c3} | {c4} | {c5} |")
 
     lines.extend([
