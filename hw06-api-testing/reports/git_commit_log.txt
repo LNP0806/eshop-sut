@@ -1,4 +1,30 @@
-﻿commit 0ca2baa0a3a9e3ec019cd89b022dc48aeb8c5c9b
+﻿commit 954c2f1a3dda04c98eefd72a606474b46c52f91e
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 9 09:58:16 2026 +0700
+
+    docs(hw06): attach YouTube Agent Skill demo link (4Q40eyt6hZk) and regenerate PDFs
+
+ hw06-api-testing/README.md                         |   1 +
+ hw06-api-testing/reports/AI_Audit_Report.md        |   1 +
+ hw06-api-testing/reports/AI_Audit_Report.pdf       | Bin 217401 -> 227402 bytes
+ hw06-api-testing/reports/AI_Critique.pdf           | Bin 97187 -> 98335 bytes
+ hw06-api-testing/reports/Bug_Report.pdf            | Bin 1585695 -> 1585821 bytes
+ hw06-api-testing/reports/CICD_Report.pdf           | Bin 361432 -> 362570 bytes
+ hw06-api-testing/reports/Main_Report.md            |   2 ++
+ hw06-api-testing/reports/Main_Report.pdf           | Bin 995613 -> 1001467 bytes
+ .../skills/api-test-generator-agent/SKILL.md       |  12 +++++++-----
+ 9 files changed, 11 insertions(+), 5 deletions(-)
+
+commit 1f136f0aa4f8e55523b4dcd89710b2f506ea2e56
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Dec 7 12:27:39 2026 +0700
+
+    docs(hw06): update final git_commit_log.txt
+
+ hw06-api-testing/reports/git_commit_log.txt | 80 ++++++++++++++++++-----------
+ 1 file changed, 51 insertions(+), 29 deletions(-)
+
+commit 0ca2baa0a3a9e3ec019cd89b022dc48aeb8c5c9b
 Author: LNP0806 <lamnhatbo0123@gmail.com>
 Date:   Mon Dec 7 12:27:39 2026 +0700
 
@@ -974,3 +1000,31 @@ Date:   Mon Nov 30 04:44:18 2026 +0700
 
  .../test-plans/23120321_Endurance_20261130.jmx     | 366 +++++++++++++++++++++
  1 file changed, 366 insertions(+)
+
+commit 13fab075987913a49c6a926f0009c9f8901c43cd
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Spike test plan (23120321_Spike_20261130.jmx)
+
+ .../test-plans/23120321_Spike_20261130.jmx         | 366 +++++++++++++++++++++
+ 1 file changed, 366 insertions(+)
+
+commit 775aee88c08d9558b3b2345fe1cdfebaa00e77f4
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Stress test plan (23120321_Stress_20261130.jmx)
+
+ .../test-plans/23120321_Stress_20261130.jmx        | 366 +++++++++++++++++++++
+ 1 file changed, 366 insertions(+)
+
+commit 91e59cbb009b6c23b3822a2a20e346c9d1664314
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Mon Nov 30 04:44:18 2026 +0700
+
+    feat(hw05): add Load test plan (23120321_Load_20261130.jmx)
+
+ hw05-performance/scripts/generate_jmx.py           | 343 +++++++++++++++++++
+ .../test-plans/23120321_Load_20261130.jmx          | 366 +++++++++++++++++++++
+ 2 files changed, 709 insertions(+)
