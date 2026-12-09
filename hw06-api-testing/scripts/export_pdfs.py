@@ -36,6 +36,13 @@ def rewrite_relative_links_to_github(html_text: str) -> str:
     return re.sub(r'href="([^"]+)"', repl, html_text)
 
 
+TITLES = {
+    "Main_Report": "HW06 - API Testing Main Report (23120321)",
+    "AI_Critique": "HW06 - AI Critique (23120321)",
+    "CICD_Report": "HW06 - CI/CD Integration Report (23120321)",
+    "Bug_Report": "HW06 - Bug Report (23120321)",
+}
+
 # Note: AI_Audit_Report.pdf is generated directly from the official FIT@HCMUS [AI-02] .docx template via build_ai_audit_from_template.py
 for name in ["Main_Report", "AI_Critique", "CICD_Report", "Bug_Report"]:
     md_path = os.path.join(REPORTS_DIR, f"{name}.md")
@@ -48,7 +55,7 @@ for name in ["Main_Report", "AI_Critique", "CICD_Report", "Bug_Report"]:
     body_html = rewrite_relative_links_to_github(
         markdown.markdown(md_text, extensions=["tables", "fenced_code"])
     )
-    full_html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body_html}</body></html>'
+    full_html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{TITLES[name]}</title><style>{CSS}</style></head><body>{body_html}</body></html>'
 
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(full_html)
