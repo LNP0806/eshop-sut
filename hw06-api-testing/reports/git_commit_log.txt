@@ -1,4 +1,25 @@
-﻿commit 6c738d56f463d03ae97b795f57aba7dd6aee5819
+﻿commit 1d7614719a0c8d5aac1c423cf8f5277314c377e7
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 9 10:07:00 2026 +0700
+
+    docs(hw06): remove yellow highlight in AI_Audit_Report (keep clean bold emphasis)
+
+ hw06-api-testing/reports/AI_Audit_Report.docx      | Bin 33284 -> 33257 bytes
+ hw06-api-testing/reports/AI_Audit_Report.md        |  22 ++++++++++-----------
+ hw06-api-testing/reports/AI_Audit_Report.pdf       | Bin 562926 -> 561922 bytes
+ .../scripts/build_ai_audit_from_template.py        |   5 ++---
+ 4 files changed, 13 insertions(+), 14 deletions(-)
+
+commit 158e34bcb0577cbcc2dd9310f504aba9e46a22af
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 9 10:04:44 2026 +0700
+
+    docs(hw06): refresh git_commit_log.txt with AI-02 audit report commit
+
+ hw06-api-testing/reports/git_commit_log.txt | 43 +++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 20 deletions(-)
+
+commit 6c738d56f463d03ae97b795f57aba7dd6aee5819
 Author: LNP0806 <lamnhatbo0123@gmail.com>
 Date:   Wed Dec 9 10:04:43 2026 +0700
 
@@ -1013,21 +1034,3 @@ Date:   Mon Nov 30 04:46:33 2026 +0700
  hw05-performance/test-plans/23120321_Spike_20261130.jmx     | 10 +++++-----
  hw05-performance/test-plans/23120321_Stress_20261130.jmx    | 10 +++++-----
  5 files changed, 25 insertions(+), 25 deletions(-)
-
-commit 8ff5cc240a2891597935d1c11d06f60a29f173bb
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Endurance test plan (23120321_Endurance_20261130.jmx)
-
- .../test-plans/23120321_Endurance_20261130.jmx     | 366 +++++++++++++++++++++
- 1 file changed, 366 insertions(+)
-
-commit 13fab075987913a49c6a926f0009c9f8901c43cd
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Spike test plan (23120321_Spike_20261130.jmx)
-
- .../test-plans/23120321_Spike_20261130.jmx         | 366 +++++++++++++++++++++
- 1 file changed, 366 insertions(+)
