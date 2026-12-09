@@ -40,8 +40,10 @@ python hw06-api-testing/skills/api-test-generator-agent/scripts/generate_api_tes
   --out-dir hw06-api-testing/skills/api-test-generator-agent/demo-run
 ```
 
-## 5. Kịch bản quay Video Demo YouTube (2–3 phút, tùy chọn khuyến khích)
-1. *(0:00–0:30)* Giới thiệu kiến trúc 5 tầng trên sơ đồ tự vẽ `design/generator_architecture.png` và file `SKILL.md`.
-2. *(0:30–1:15)* Chạy lệnh CLI `generate_api_tests.py` với đầu vào `eshop_openapi.yaml` và `--endpoint "POST /api/products"`.
-3. *(1:15–2:00)* Mở output `demo-run/generated_test_cases.json` (≥ 35 TCs), `audit_checklist.md`, và `generated_collection.postman_collection.json`.
-4. *(2:00–2:45)* Chạy thử trực tiếp collection vừa sinh bằng `npx newman run` trên `http://localhost:3000` cho thấy header `X-Student-Id: 23120321` và phát hiện ngay bug bảo mật thật!
+## 5. Video Demo YouTube (Unlisted)
+- **Link Video Demo:** [`https://youtu.be/4Q40eyt6hZk`](https://youtu.be/4Q40eyt6hZk)
+- Nội dung minh họa trong video:
+1. *(0:00–0:25)* Mở đầu & mục tiêu Agent Skill (Bloom-AI G9.5).
+2. *(0:25–1:10)* Giới thiệu kiến trúc 5 tầng trên `design/generator_architecture.png`, `SKILL.md`, và `design/pseudocode.py`.
+3. *(1:10–2:10)* Chạy lệnh CLI `generate_api_tests.py` với đầu vào `eshop_openapi.yaml` và `--endpoint "POST /api/products"` sinh tự động 44 test cases, `audit_checklist.md`, và `generated_collection.postman_collection.json`.
+4. *(2:10–3:00)* Chạy thử trực tiếp collection vừa sinh bằng `npx newman run` trên `http://localhost:3000` cho thấy header `X-Student-Id: 23120321` và phát hiện ngay các lỗi bảo mật/validation thật.

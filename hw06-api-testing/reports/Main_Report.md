@@ -4,6 +4,7 @@
 - **Môn học:** Kiểm thử Phần mềm (Software Testing) — Bài tập **HW06-AI**
 - **Hệ thống kiểm thử (SUT):** EShop Backend API (`http://localhost:3000`, Node.js + Express + SQLite)
 - **Public GitHub Repository:** `https://github.com/LNP0806/eshop-sut/tree/main/hw06-api-testing`
+- **Video Demo Agent Skill (YouTube Unlisted):** `https://youtu.be/4Q40eyt6hZk`
 - **Bloom-AI Competencies:** G9.2 (Apply), G9.3 (Analyse), G9.4 (Collaborate), G9.5 (Create)
 
 ---
@@ -140,6 +141,7 @@ Chi tiết đầy đủ xem tại [`reports/CICD_Report.md`](./CICD_Report.md) v
   - [`SKILL.md`](../skills/api-test-generator-agent/SKILL.md): Đặc tả Agent Skill tái sử dụng.
   - [`design/pseudocode.py`](../skills/api-test-generator-agent/design/pseudocode.py): Pseudocode đầy đủ 5 tầng (`Spec Ingestion` → `Domain/BVA Extractor` → `State Transition Generator` → `Security Rule Mapper SEC-01..07` → `Schema & Postman Synthesizer + Human Audit Gate`).
   - [`scripts/generate_api_tests.py`](../skills/api-test-generator-agent/scripts/generate_api_tests.py): CLI thực thi thật, đã chạy thử trên `POST /api/products` sinh tự động **44 test cases**, `audit_checklist.md`, và `generated_collection.postman_collection.json` tại `demo-run/`.
+  - **Video Demo YouTube (Unlisted):** [`https://youtu.be/4Q40eyt6hZk`](https://youtu.be/4Q40eyt6hZk) — minh họa kiến trúc 5 tầng, chạy CLI sinh tự động 44 test cases từ `eshop_openapi.yaml` cho `POST /api/products`, và thực thi ngay bằng Newman trên `http://localhost:3000`.
 - **Sơ đồ Kiến trúc (Diagram):**
   ![AI-Driven API Test Generator Architecture](../skills/api-test-generator-agent/design/generator_architecture.png)
 

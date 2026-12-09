@@ -2,6 +2,7 @@
 
 - **Sinh viên:** Lâm Nhật Phong (`23120321` — Lớp `23_3`)
 - **Public GitHub Repository:** `https://github.com/LNP0806/eshop-sut/tree/main/hw06-api-testing`
+- **Video Demo Agent Skill (YouTube Unlisted):** `https://youtu.be/4Q40eyt6hZk`
 - **GitHub Actions CI/CD:** `https://github.com/LNP0806/eshop-sut/actions`
   - Sample Commit 1 (**All Passing**): [`cc130c6`](https://github.com/LNP0806/eshop-sut/commit/cc130c6) — [Run #47751370310](https://github.com/LNP0806/eshop-sut/actions/runs/47751370310)
   - Sample Commit 2 (**1 Failing Test**): [`fb1f3c6`](https://github.com/LNP0806/eshop-sut/commit/fb1f3c6) — [Run #47751660296](https://github.com/LNP0806/eshop-sut/actions/runs/47751660296)
