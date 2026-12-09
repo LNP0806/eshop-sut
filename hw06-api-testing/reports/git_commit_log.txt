@@ -1,4 +1,26 @@
-﻿commit 954c2f1a3dda04c98eefd72a606474b46c52f91e
+﻿commit 6c738d56f463d03ae97b795f57aba7dd6aee5819
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 9 10:04:43 2026 +0700
+
+    docs(hw06): rebuild AI_Audit_Report (docx, md, pdf) strictly following official FIT@HCMUS [AI-02] template
+
+ hw06-api-testing/reports/AI_Audit_Report.docx      | Bin 0 -> 33284 bytes
+ hw06-api-testing/reports/AI_Audit_Report.md        | 110 +++--
+ hw06-api-testing/reports/AI_Audit_Report.pdf       | Bin 227402 -> 562926 bytes
+ .../scripts/build_ai_audit_from_template.py        | 453 +++++++++++++++++++++
+ hw06-api-testing/scripts/export_pdfs.py            |   3 +-
+ 5 files changed, 536 insertions(+), 30 deletions(-)
+
+commit 6ec2be3ba31ae2f608dc20cdaa13c24c376a931a
+Author: LNP0806 <lamnhatbo0123@gmail.com>
+Date:   Wed Dec 9 09:58:17 2026 +0700
+
+    docs(hw06): update final git_commit_log.txt after attaching demo video link
+
+ hw06-api-testing/reports/git_commit_log.txt | 56 ++++++++++++++++++++++++++++-
+ 1 file changed, 55 insertions(+), 1 deletion(-)
+
+commit 954c2f1a3dda04c98eefd72a606474b46c52f91e
 Author: LNP0806 <lamnhatbo0123@gmail.com>
 Date:   Wed Dec 9 09:58:16 2026 +0700
 
@@ -1009,22 +1031,3 @@ Date:   Mon Nov 30 04:44:18 2026 +0700
 
  .../test-plans/23120321_Spike_20261130.jmx         | 366 +++++++++++++++++++++
  1 file changed, 366 insertions(+)
-
-commit 775aee88c08d9558b3b2345fe1cdfebaa00e77f4
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Stress test plan (23120321_Stress_20261130.jmx)
-
- .../test-plans/23120321_Stress_20261130.jmx        | 366 +++++++++++++++++++++
- 1 file changed, 366 insertions(+)
-
-commit 91e59cbb009b6c23b3822a2a20e346c9d1664314
-Author: LNP0806 <lamnhatbo0123@gmail.com>
-Date:   Mon Nov 30 04:44:18 2026 +0700
-
-    feat(hw05): add Load test plan (23120321_Load_20261130.jmx)
-
- hw05-performance/scripts/generate_jmx.py           | 343 +++++++++++++++++++
- .../test-plans/23120321_Load_20261130.jmx          | 366 +++++++++++++++++++++
- 2 files changed, 709 insertions(+)
